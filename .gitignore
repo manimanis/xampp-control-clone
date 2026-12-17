@@ -1,0 +1,31 @@
+# Compiled binaries and intermediate objects
+*.exe
+*.dll
+*.o
+*.ppu
+*.or
+*.res
+*.dres
+*.compiled
+*.dcu
+*.obj
+*.bpl
+*.dcp
+
+# Lazarus / Delphi IDE & backup files
+*.lps
+*.dsk
+*.local
+*.identcache
+*.tvsconfig
+*.stat
+*.bak
+*~
+lib/
+backup/
+__history/
+__recovery/
+
+# Runtime configuration and logs
+*.ini
+*.log

@@ -1,0 +1,179 @@
+object fArchive: TfArchive
+  Left = 360
+  Top = 180
+  BorderStyle = bsDialog
+  Caption = 'Archive (.zip)'
+  ClientHeight = 420
+  ClientWidth = 640
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -14
+  Font.Name = 'Segoe UI'
+  Font.Style = []
+  KeyPreview = True
+  Position = poMainFormCenter
+  OnCreate = FormCreate
+  OnKeyPress = FormKeyPress
+  OnShow = FormShow
+  object lblFolders: TLabel
+    Left = 16
+    Top = 14
+    Width = 280
+    Height = 19
+    Caption = 'Working folders (htdocs):'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblDBs: TLabel
+    Left = 328
+    Top = 14
+    Width = 280
+    Height = 19
+    Caption = 'MySQL databases:'
+    Font.Charset = DEFAULT_CHARSET
+    Font.Color = clWindowText
+    Font.Height = -14
+    Font.Name = 'Segoe UI'
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object lblUser: TLabel
+    Left = 328
+    Top = 44
+    Width = 34
+    Height = 19
+    Caption = 'User:'
+  end
+  object eUser: TEdit
+    Left = 368
+    Top = 41
+    Width = 76
+    Height = 27
+    TabOrder = 3
+    Text = 'root'
+  end
+  object lblPass: TLabel
+    Left = 452
+    Top = 44
+    Width = 60
+    Height = 19
+    Caption = 'Password:'
+  end
+  object ePass: TEdit
+    Left = 516
+    Top = 41
+    Width = 60
+    Height = 27
+    PasswordChar = '*'
+    TabOrder = 4
+  end
+  object bRefresh: TButton
+    Left = 582
+    Top = 40
+    Width = 42
+    Height = 28
+    Caption = 'OK'
+    TabOrder = 5
+    OnClick = bRefreshClick
+  end
+  object clbFolders: TCheckListBox
+    Left = 16
+    Top = 41
+    Width = 296
+    Height = 270
+    ItemHeight = 20
+    TabOrder = 0
+  end
+  object clbDatabases: TCheckListBox
+    Left = 328
+    Top = 78
+    Width = 296
+    Height = 233
+    ItemHeight = 20
+    TabOrder = 6
+  end
+  object bFoldersAll: TButton
+    Left = 16
+    Top = 319
+    Width = 144
+    Height = 26
+    Caption = 'Select All'
+    TabOrder = 1
+    OnClick = bFoldersAllClick
+  end
+  object bFoldersNone: TButton
+    Left = 168
+    Top = 319
+    Width = 144
+    Height = 26
+    Caption = 'Deselect All'
+    TabOrder = 2
+    OnClick = bFoldersNoneClick
+  end
+  object bDBsAll: TButton
+    Left = 328
+    Top = 319
+    Width = 144
+    Height = 26
+    Caption = 'Select All'
+    TabOrder = 7
+    OnClick = bDBsAllClick
+  end
+  object bDBsNone: TButton
+    Left = 480
+    Top = 319
+    Width = 144
+    Height = 26
+    Caption = 'Deselect All'
+    TabOrder = 8
+    OnClick = bDBsNoneClick
+  end
+  object lblStatus: TLabel
+    Left = 16
+    Top = 354
+    Width = 608
+    Height = 19
+    AutoSize = False
+  end
+  object cbDeleteAfterArchive: TCheckBox
+    Left = 16
+    Top = 383
+    Width = 374
+    Height = 22
+    Caption = 'Delete archived folders and databases after archiving'
+    TabOrder = 11
+  end
+  object bArchive: TBitBtn
+    Left = 398
+    Top = 378
+    Width = 124
+    Height = 32
+    Caption = 'Archive (.zip)'
+    Default = True
+    TabOrder = 9
+    OnClick = bArchiveClick
+  end
+  object bCancel: TBitBtn
+    Left = 530
+    Top = 378
+    Width = 94
+    Height = 32
+    Cancel = True
+    Caption = 'Close'
+    TabOrder = 10
+    OnClick = bCancelClick
+  end
+  object SaveDialog: TSaveDialog
+    DefaultExt = 'zip'
+    Filter = 'Archive ZIP (*.zip)|*.zip|All files (*.*)|*.*'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofPathMustExist, ofEnableSizing]
+    Title = 'Archive (.zip)'
+    Left = 276
+    Top = 8
+  end
+end

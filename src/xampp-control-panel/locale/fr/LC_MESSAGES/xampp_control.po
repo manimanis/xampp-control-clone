@@ -1,0 +1,804 @@
+# French translation for XAMPP Control Panel
+# Copyright (C) 2026 XAMPP Control Panel
+# This file is distributed under the same license as the XAMPP Control Panel package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: XAMPP Control Panel\n"
+"POT-Creation-Date: 2013-03-24 19:21\n"
+"PO-Revision-Date: 2026-12-17 08:00+0100\n"
+"Last-Translator: XAMPP FR\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Configuration of Control Panel"
+msgstr "Configuration du panneau de contrôle"
+
+msgid "Editor:"
+msgstr "Éditeur :"
+
+msgid "Browser (empty = system default)"
+msgstr "Navigateur (vide = défaut système)"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Abort"
+msgstr "Annuler"
+
+msgid "Show debug information"
+msgstr "Afficher les informations de débogage"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "More Details"
+msgstr "Plus de détails"
+
+msgid " Autostart of modules "
+msgstr " Démarrage automatique des modules "
+
+msgid "Selected modules will be started on next launch of the Control Panel."
+msgstr "Les modules sélectionnés démarreront au prochain lancement du panneau de contrôle."
+
+msgid "Apache"
+msgstr "Apache"
+
+msgid "MySQL"
+msgstr "MySQL"
+
+msgid "FileZilla"
+msgstr "FileZilla"
+
+msgid "Mercury"
+msgstr "Mercury"
+
+msgid "Tomcat"
+msgstr "Tomcat"
+
+msgid "Check default ports on startup"
+msgstr "Vérifier les ports par défaut au démarrage"
+
+msgid "Change Language"
+msgstr "Changer de langue"
+
+msgid "User Defined Files"
+msgstr "Fichiers personnalisés"
+
+msgid "Enable Tomcat output window"
+msgstr "Activer la fenêtre de sortie Tomcat"
+
+msgid "Enable FileZilla output window"
+msgstr "Activer la fenêtre de sortie FileZilla"
+
+msgid "Log Options"
+msgstr "Options du journal"
+
+msgid "Service and Port Settings"
+msgstr "Paramètres des services et ports"
+
+msgid "Start Control Panel Minimized"
+msgstr "Démarrer le panneau réduit"
+
+msgid "exe"
+msgstr "exe"
+
+msgid "Executables (*.exe)|*.exe|All files (*.*)|*.*"
+msgstr "Exécutables (*.exe)|*.exe|Tous les fichiers (*.*)|*.*"
+
+msgid "User-defined log/config-files"
+msgstr "Fichiers de journal/configuration personnalisés"
+
+msgid "Enter user defined files. Files must be relative to xampp-basedir!"
+msgstr "Saisissez des fichiers personnalisés (chemins relatifs au dossier XAMPP) !"
+
+msgid "Example: \"apache\\conf\\extra\\httpd-info.conf\""
+msgstr "Exemple : \"apache\\conf\\extra\\httpd-info.conf\""
+
+msgid "Config"
+msgstr "Config"
+
+msgid "Logs"
+msgstr "Journaux"
+
+msgid "Help"
+msgstr "Aide"
+
+msgid "Programmed by Steffen Strueber"
+msgstr "Programmé par Steffen Strueber"
+
+msgid "Enhanced by hackattack142"
+msgstr "Amélioré par hackattack142"
+
+msgid "Need Help? Visit the XAMPP forums (English):"
+msgstr "Besoin d'aide ? Visitez les forums XAMPP (anglais) :"
+
+msgid "Need Help? Visit the XAMPP forums (German):"
+msgstr "Besoin d'aide ? Visitez les forums XAMPP (allemand) :"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "View ReadMe"
+msgstr "Voir le ReadMe"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Log Font"
+msgstr "Police du journal"
+
+msgid "Log Font Size"
+msgstr "Taille de police du journal"
+
+msgid "Select Font"
+msgstr "Choisir la police"
+
+msgid "XAMPP Control Panel v"
+msgstr "Panneau de contrôle XAMPP v"
+
+msgid "Services"
+msgstr "Services"
+
+msgid " Modules "
+msgstr " Modules "
+
+msgid "PID(s)"
+msgstr "PID(s)"
+
+msgid "Port(s)"
+msgstr "Port(s)"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "Module"
+msgstr "Module"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Start"
+msgstr "Démarrer"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Is installed as a Windows Service?"
+msgstr "Est installé en tant que service Windows ?"
+
+msgid "Quit"
+msgstr "Quitter"
+
+msgid "Explorer"
+msgstr "Explorateur"
+
+msgid "Netstat"
+msgstr "Netstat"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Show / Hide"
+msgstr "Afficher / Masquer"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Select All"
+msgstr "Tout sélectionner"
+
+msgid "Netstat - TCP Listening sockets"
+msgstr "Netstat - Sockets TCP en écoute"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Port"
+msgstr "Port"
+
+msgid "PID"
+msgstr "PID"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Refresh"
+msgstr "Actualiser"
+
+msgid "Active socket"
+msgstr "Socket actif"
+
+msgid "Old socket"
+msgstr "Ancien socket"
+
+msgid "New socket"
+msgstr "Nouveau socket"
+
+msgid "Service Settings"
+msgstr "Paramètres des services"
+
+msgid "Use this form to set service-specific and default port settings.  You can set the name and default ports the XAMPP Control Panel will check.  Do not include spaces or quotes in names.  This does NOT change the ports that the services and programs use.  You still need to change those in the services' configuration files."
+msgstr "Utilisez ce formulaire pour définir les noms de services et les ports par défaut vérifiés par le panneau de contrôle XAMPP. N'incluez ni espaces ni guillemets dans les noms. Cela ne modifie PAS les ports réellement utilisés par les services : vous devez également les modifier dans leurs fichiers de configuration."
+
+msgid "Apache Settings"
+msgstr "Paramètres Apache"
+
+msgid "Service Name"
+msgstr "Nom du service"
+
+msgid "Main Port"
+msgstr "Port principal"
+
+msgid "SSL Port"
+msgstr "Port SSL"
+
+msgid "MySQL Settings"
+msgstr "Paramètres MySQL"
+
+msgid "FileZilla Settings"
+msgstr "Paramètres FileZilla"
+
+msgid "Admin Port"
+msgstr "Port Admin"
+
+msgid "Mercury Settings"
+msgstr "Paramètres Mercury"
+
+msgid "Port 1"
+msgstr "Port 1"
+
+msgid "Port 2"
+msgstr "Port 2"
+
+msgid "Port 3"
+msgstr "Port 3"
+
+msgid "Port 4"
+msgstr "Port 4"
+
+msgid "Port 5"
+msgstr "Port 5"
+
+msgid "Port 6"
+msgstr "Port 6"
+
+msgid "Port 7"
+msgstr "Port 7"
+
+msgid "Tomcat Settings"
+msgstr "Paramètres Tomcat"
+
+msgid "HTTP Port"
+msgstr "Port HTTP"
+
+msgid "AJP Port"
+msgstr "Port AJP"
+
+msgid "Executing \"%s\" \"%s\""
+msgstr "Exécution de \"%s\" \"%s\""
+
+msgid "Executing \"%s\""
+msgstr "Exécution de \"%s\""
+
+msgid "Service installed"
+msgstr "Service installé"
+
+msgid "Service not installed"
+msgstr "Service non installé"
+
+msgid "Checking for service (name=\"%s\"): %s"
+msgstr "Vérification du service (nom=\"%s\") : %s"
+
+msgid "Service Path: %s"
+msgstr "Chemin du service : %s"
+
+msgid "%s Service detected with wrong path"
+msgstr "Service %s détecté avec un mauvais chemin"
+
+msgid "Change XAMPP %s and Control Panel settings or"
+msgstr "Modifiez les paramètres de XAMPP %s et du panneau de contrôle ou"
+
+msgid "Uninstall/disable the other service manually first"
+msgstr "Désinstallez/désactivez d'abord l'autre service manuellement"
+
+msgid "Found Path: %s"
+msgstr "Chemin trouvé : %s"
+
+msgid "Expected Path: \"%sapache\\bin\\%s\" -k runservice"
+msgstr "Chemin attendu : \"%sapache\\bin\\%s\" -k runservice"
+
+msgid "Service Path: Service Not Installed"
+msgstr "Chemin du service : Service non installé"
+
+msgid "Initializing module..."
+msgstr "Initialisation du module..."
+
+msgid "Checking for module existence..."
+msgstr "Vérification de l'existence du module..."
+
+msgid "Problem detected: %s Not Found!"
+msgstr "Problème détecté : %s introuvable !"
+
+msgid "Disabling %s buttons"
+msgstr "Désactivation des boutons %s"
+
+msgid "Run this program from your XAMPP root directory!"
+msgstr "Exécutez ce programme depuis le dossier racine de XAMPP !"
+
+msgid "%s Service is disabled."
+msgstr "Le service %s est désactivé."
+
+msgid "Checking for required tools..."
+msgstr "Vérification des outils requis..."
+
+msgid "Checking default ports..."
+msgstr "Vérification des ports par défaut..."
+
+msgid "Portblocker Detected: %s"
+msgstr "Bloqueur de port détecté : %s"
+
+msgid "Checking for App: %s"
+msgstr "Vérification de l'application : %s"
+
+msgid "Checking for Service: %s"
+msgstr "Vérification du service : %s"
+
+msgid "Portblocker Path: %s"
+msgstr "Chemin du bloqueur de port : %s"
+
+msgid "Portblocker Service Path: %s"
+msgstr "Chemin du service bloqueur de port : %s"
+
+msgid "XAMPP %s is already running on port %d"
+msgstr "XAMPP %s est déjà en cours d'exécution sur le port %d"
+
+msgid "XAMPP %s Service is already running on port %d"
+msgstr "Le service XAMPP %s est déjà en cours d'exécution sur le port %d"
+
+msgid "Problem detected!"
+msgstr "Problème détecté !"
+
+msgid "Port %d in use by \"%s\" with PID %d!"
+msgstr "Port %d utilisé par \"%s\" avec le PID %d !"
+
+msgid "%s WILL NOT start without the configured ports free!"
+msgstr "%s NE DÉMARRERA PAS tant que les ports configurés ne seront pas libres !"
+
+msgid "You need to uninstall/disable/reconfigure the blocking application"
+msgstr "Vous devez désinstaller/désactiver/reconfigurer l'application bloquante"
+
+msgid "or reconfigure %s and the Control Panel to listen on a different port"
+msgstr "ou reconfigurer %s et le panneau de contrôle pour écouter sur un autre port"
+
+msgid "Installing service..."
+msgstr "Installation du service..."
+
+msgid "Executing \"%s %s\""
+msgstr "Exécution de \"%s %s\""
+
+msgid "Return code: %d"
+msgstr "Code de retour : %d"
+
+msgid "There may be an error, return code: %d - %s"
+msgstr "Il y a peut-être une erreur, code de retour : %d - %s"
+
+msgid "Uninstalling service..."
+msgstr "Désinstallation du service..."
+
+msgid "Attempting to start %s service..."
+msgstr "Tentative de démarrage du service %s..."
+
+msgid "Attempting to start %s app..."
+msgstr "Tentative de lancement de l'application %s..."
+
+msgid "Attempting to stop %s service..."
+msgstr "Tentative d'arrêt du service %s..."
+
+msgid "Attempting to stop"
+msgstr "Tentative d'arrêt"
+
+msgid "Problem killing PID %d"
+msgstr "Impossible de terminer le PID %d"
+
+msgid "Check that you have the proper privileges"
+msgstr "Vérifiez que vous disposez des privilèges suffisants"
+
+msgid "No PIDs found?!"
+msgstr "Aucun PID trouvé ?!"
+
+msgid "running"
+msgstr "en cours"
+
+msgid "stopped"
+msgstr "arrêté"
+
+msgid "Status change detected:"
+msgstr "Changement d'état détecté :"
+
+msgid "Error: %s shutdown unexpectedly."
+msgstr "Erreur : %s s'est arrêté de manière inattendue."
+
+msgid "This may be due to a blocked port, missing dependencies, "
+msgstr "Cela peut être dû à un port bloqué, des dépendances manquantes, "
+
+msgid "improper privileges, a crash, or a shutdown by another method."
+msgstr "des privilèges insuffisants, un plantage ou un arrêt par une autre méthode."
+
+msgid "Press the Logs button to view error logs and check"
+msgstr "Cliquez sur Journaux pour consulter les journaux d'erreurs et vérifiez"
+
+msgid "the Windows Event Viewer for more clues"
+msgstr "l'Observateur d'événements Windows pour plus d'indices"
+
+msgid "If you need more help, copy and post this"
+msgstr "Si vous avez besoin d'aide, copiez et publiez"
+
+msgid "entire log window on the forums"
+msgstr "tout le contenu du journal sur les forums"
+
+msgid "Stop"
+msgstr "Arrêter"
+
+msgid "Autostart aborted: %s is already running"
+msgstr "Démarrage automatique annulé : %s est déjà en cours d'exécution"
+
+msgid "Autostart active: starting..."
+msgstr "Démarrage automatique actif : lancement..."
+
+msgid "Expected Path: \"%sFileZillaFTP\\%s\""
+msgstr "Chemin attendu : \"%sFileZillaFTP\\%s\""
+
+msgid "Checking for alternate module existence..."
+msgstr "Vérification de l'existence d'un module alternatif..."
+
+msgid "Port %d in use by \"%s\"!"
+msgstr "Port %d utilisé par \"%s\" !"
+
+msgid "Setting Service Name..."
+msgstr "Définition du nom du service..."
+
+msgid "Setting Service Display Name..."
+msgstr "Définition du nom d'affichage du service..."
+
+msgid "Attempting to stop %s app..."
+msgstr "Tentative d'arrêt de l'application %s..."
+
+msgid "Restart application to apply changes!"
+msgstr "Redémarrez l'application pour appliquer les modifications !"
+
+msgid "Services cannot be installed or uninstalled while the service is running!"
+msgstr "Les services ne peuvent pas être installés ou désinstallés pendant leur exécution !"
+
+msgid "Click Yes to uninstall the %s service"
+msgstr "Cliquez sur Oui pour désinstaller le service %s"
+
+msgid "Click Yes to install the %s service"
+msgstr "Cliquez sur Oui pour installer le service %s"
+
+msgid "Service was NOT (un)installed!"
+msgstr "Le service N'A PAS été (dés)installé !"
+
+msgid "One possible reason for failure: On windows security box you !!!MUST UNCHECK!!! the \"Protect my computer and data from unauthorized program activity\" checkbox!!!"
+msgstr "Raison possible de l'échec : dans la boîte de sécurité Windows, vous !!!DEVEZ DÉCOCHER!!! la case \"Protéger mon ordinateur et mes données contre toute activité de programme non autorisée\" !!!"
+
+msgid "Successful!"
+msgstr "Réussi !"
+
+msgid "<Browse>"
+msgstr "<Parcourir>"
+
+msgid "Mercury cannot be run as service!"
+msgstr "Mercury ne peut pas être exécuté en tant que service !"
+
+msgid "File \"%s\" not found. Should it be created now?"
+msgstr "Fichier \"%s\" introuvable. Voulez-vous le créer maintenant ?"
+
+msgid "Error"
+msgstr "Erreur"
+
+msgid "User defined"
+msgstr "Personnalisé"
+
+msgid "Executing %s %s"
+msgstr "Exécution de %s %s"
+
+msgid "Initializing Control Panel"
+msgstr "Initialisation du panneau de contrôle"
+
+msgid "Windows Version: %s %s %s"
+msgstr "Version de Windows : %s %s %s"
+
+msgid "WARNING: Your Operating System is too old and is not supported"
+msgstr "AVERTISSEMENT : Votre système d'exploitation est trop ancien et n'est pas pris en charge"
+
+msgid "Running with Administrator rights - good!"
+msgstr "Exécution avec les droits Administrateur - parfait !"
+
+msgid "You are not running with administrator rights! This will work for"
+msgstr "Vous n'exécutez pas l'application avec les droits administrateur ! Cela fonctionnera pour"
+
+msgid "most application stuff but whenever you do something with services"
+msgstr "la plupart des tâches mais dès que vous interagirez avec les services,"
+
+msgid "there will be a security dialogue or things will break! So think "
+msgstr "une boîte de dialogue de sécurité apparaîtra ou certaines actions échoueront ! Pensez donc "
+
+msgid "about running this application with administrator rights!"
+msgstr "à exécuter cette application en tant qu'administrateur !"
+
+msgid "XAMPP Installation Directory: \"%s\""
+msgstr "Dossier d'installation XAMPP : \"%s\""
+
+msgid "WARNING: Your install directory contains spaces.  This may break programs/scripts"
+msgstr "AVERTISSEMENT : Votre dossier d'installation contient des espaces. Cela peut perturber certains programmes/scripts"
+
+msgid "WARNING: Your install directory contains special characters.  This may break programs/scripts"
+msgstr "AVERTISSEMENT : Votre dossier d'installation contient des caractères spéciaux. Cela peut perturber certains programmes/scripts"
+
+msgid "Checking for prerequisites"
+msgstr "Vérification des prérequis"
+
+msgid "Required XAMPP prerequisite not found!"
+msgstr "Prérequis XAMPP obligatoire introuvable !"
+
+msgid "You do not appear to have the Microsoft Visual C++ 2008 Runtimes installed"
+msgstr "Les runtimes Microsoft Visual C++ 2008 ne semblent pas être installés"
+
+msgid "This is required for XAMPP to fully function"
+msgstr "Cela est nécessaire au bon fonctionnement de XAMPP"
+
+msgid "All prerequisites found"
+msgstr "Tous les prérequis sont présents"
+
+msgid "VC++ checking is disabled"
+msgstr "La vérification VC++ est désactivée"
+
+msgid "Initializing Modules"
+msgstr "Initialisation des modules"
+
+msgid "The %s module is disabled"
+msgstr "Le module %s est désactivé"
+
+msgid "Enabling autostart for module \"%s\""
+msgstr "Activation du démarrage automatique pour le module \"%s\""
+
+msgid "Starting"
+msgstr "Démarrage"
+
+msgid "Control Panel Ready"
+msgstr "Panneau de contrôle prêt"
+
+msgid "Deinitializing Modules"
+msgstr "Désinitialisation des modules"
+
+msgid "Deinitializing Control Panel"
+msgstr "Fermeture du panneau de contrôle"
+
+msgid "Expected Path: %smysql\\bin\\%s --defaults-file=%smysql\\bin\\my.ini %s"
+msgstr "Chemin attendu : %smysql\\bin\\%s --defaults-file=%smysql\\bin\\my.ini %s"
+
+msgid "New listening socket: %s:%d"
+msgstr "Nouveau socket en écoute : %s:%d"
+
+msgid "Listening socket closed: %s:%d"
+msgstr "Socket en écoute fermé : %s:%d"
+
+msgid "unknown program"
+msgstr "programme inconnu"
+
+msgid "Deleting PID-entry %d: %s"
+msgstr "Suppression de l'entrée PID %d : %s"
+
+msgid "Creating PID-entry %d: %s"
+msgstr "Création de l'entrée PID %d : %s"
+
+msgid "Searching for service %s"
+msgstr "Recherche du service %s"
+
+msgid "Found service, attempting to start"
+msgstr "Service trouvé, tentative de démarrage"
+
+msgid "Return Code %d"
+msgstr "Code de retour %d"
+
+msgid "Found service, attempting to stop"
+msgstr "Service trouvé, tentative d'arrêt"
+
+msgid "Expected Path: %stomcat\\bin\\%s //RS//%s"
+msgstr "Chemin attendu : %stomcat\\bin\\%s //RS//%s"
+
+msgid "Problem detected: Required Tool catalina_start.bat Not Found!"
+msgstr "Problème détecté : Outil requis catalina_start.bat introuvable !"
+
+msgid "Problem detected: Required Tool catalina_stop.bat Not Found!"
+msgstr "Problème détecté : Outil requis catalina_stop.bat introuvable !"
+
+msgid "Problem detected: Required Tool catalina_service.bat Not Found!"
+msgstr "Problème détecté : Outil requis catalina_service.bat introuvable !"
+
+msgid "Java is already running on port %d!"
+msgstr "Java est déjà en cours d'exécution sur le port %d !"
+
+msgid "Is %s already running?"
+msgstr "%s est-il déjà en cours d'exécution ?"
+
+msgid "%s Service Install stopped with errors, return code: %d"
+msgstr "L'installation du service %s a échoué avec des erreurs, code de retour : %d"
+
+msgid "Make sure you have Java JDK or JRE installed and the required ports are free"
+msgstr "Assurez-vous que Java JDK ou JRE est installé et que les ports requis sont libres"
+
+msgid "Check the \"/xampp/tomcat/logs\" folder for more information"
+msgstr "Consultez le dossier \"/xampp/tomcat/logs\" pour plus d'informations"
+
+msgid "%s Service Uninstall stopped with errors, return code: %d"
+msgstr "La désinstallation du service %s a échoué avec des erreurs, code de retour : %d"
+
+msgid "%s Started/Stopped with errors, return code: %d"
+msgstr "%s démarré/arrêté avec des erreurs, code de retour : %d"
+
+msgid "Attempting to stop %s"
+msgstr "Tentative d'arrêt de %s"
+
+msgid "htdocs Folder"
+msgstr "Dossier htdocs"
+
+msgid "Web Root"
+msgstr "Racine Web"
+
+msgid "phpMyAdmin"
+msgstr "phpMyAdmin"
+
+msgid "Export DB"
+msgstr "Exporter BD"
+
+msgid "Select the database(s) to export:"
+msgstr "Sélectionnez la ou les bases de données à exporter :"
+
+msgid "User:"
+msgstr "Utilisateur :"
+
+msgid "Password:"
+msgstr "Mot de passe :"
+
+msgid "Deselect All"
+msgstr "Tout désélectionner"
+
+msgid "Export"
+msgstr "Exporter"
+
+msgid "mysql.exe not found."
+msgstr "mysql.exe introuvable."
+
+msgid "No user databases found."
+msgstr "Aucune base de données utilisateur trouvée."
+
+msgid "%d database(s) available"
+msgstr "%d base(s) de données disponible(s)"
+
+msgid "Unable to connect to MySQL. Make sure MySQL is running."
+msgstr "Impossible de se connecter à MySQL. Vérifiez que MySQL est démarré."
+
+msgid "Please select at least one database to export."
+msgstr "Veuillez sélectionner au moins une base de données à exporter."
+
+msgid "mysqldump.exe not found."
+msgstr "mysqldump.exe introuvable."
+
+msgid "Exporting database(s): %s"
+msgstr "Exportation de(s) base(s) de données : %s"
+
+msgid "Database export saved to \"%s\""
+msgstr "Exportation enregistrée dans \"%s\""
+
+msgid "Database export completed successfully!"
+msgstr "Exportation de la base de données terminée avec succès !"
+
+msgid "Database export failed: "
+msgstr "Échec de l'exportation : "
+
+msgid "Database export failed!"
+msgstr "Échec de l'exportation de la base de données !"
+
+msgid "Dark Mode"
+msgstr "Mode sombre"
+
+msgid "Import DB"
+msgstr "Importer BD"
+
+msgid "Import (.sql)"
+msgstr "Importer (.sql)"
+
+msgid "Please select at most one target database for import (or none if the SQL file creates/selects the database)."
+msgstr "Veuillez sélectionner au plus une base de données cible pour l'importation (ou aucune si le fichier SQL crée/sélectionne la base)."
+
+msgid "Importing SQL file \"%s\"..."
+msgstr "Importation du fichier SQL \"%s\"..."
+
+msgid "Database import completed successfully!"
+msgstr "Importation de la base de données terminée avec succès !"
+
+msgid "Database import failed: "
+msgstr "Échec de l'importation : "
+
+msgid "Database import failed!"
+msgstr "Échec de l'importation de la base de données !"
+
+msgid "Modernized by Mohamed Anis MANI"
+msgstr "Modernisé par Mohamed Anis MANI"
+
+msgid "MySQL must be running to export or import databases."
+msgstr "MySQL doit être démarré pour exporter ou importer des bases de données."
+
+msgid "Select target database (optional) and import a .sql file:"
+msgstr "Sélectionnez la base cible (optionnel) et importez un fichier .sql :"
+
+msgid "Archive (.zip)"
+msgstr "Archiver (.zip)"
+
+msgid "Working folders (htdocs):"
+msgstr "Dossiers de travail (htdocs) :"
+
+msgid "MySQL databases:"
+msgstr "Bases de données MySQL :"
+
+msgid "MySQL is not running (only folders can be archived)."
+msgstr "MySQL n'est pas démarré (seuls les dossiers peuvent être archivés)."
+
+msgid "%d folder(s), %d database(s) available"
+msgstr "%d dossier(s), %d base(s) de données disponible(s)"
+
+msgid "Unable to list MySQL databases."
+msgstr "Impossible de lister les bases de données MySQL."
+
+msgid "Please select at least one folder or database to archive."
+msgstr "Veuillez sélectionner au moins un dossier ou une base de données à archiver."
+
+msgid "Failed to dump database \"%s\": %s"
+msgstr "Échec de l'export de la base \"%s\" : %s"
+
+msgid "Failed to dump database \"%s\"!"
+msgstr "Échec de l'export de la base \"%s\" !"
+
+msgid "Creating ZIP archive \"%s\"..."
+msgstr "Création de l'archive ZIP \"%s\"..."
+
+msgid "Archive created successfully: \"%s\""
+msgstr "Archive créée avec succès : \"%s\""
+
+msgid "Archive created successfully!"
+msgstr "Archive créée avec succès !"
+
+msgid "Do you want to delete the archived folders and databases?"
+msgstr "Voulez-vous supprimer les dossiers et les bases de données archivés ?"
+
+msgid "This action cannot be undone."
+msgstr "Cette action est irréversible."
+
+msgid "Deleted folder \"%s\""
+msgstr "Dossier supprimé : \"%s\""
+
+msgid "Failed to delete folder \"%s\""
+msgstr "Impossible de supprimer le dossier \"%s\""
+
+msgid "Dropped database \"%s\""
+msgstr "Base de données supprimée : \"%s\""
+
+msgid "Failed to drop database \"%s\": %s"
+msgstr "Impossible de supprimer la base \"%s\" : %s"
+
+msgid "Cleanup completed with some errors. Check the log for details."
+msgstr "Nettoyage terminé avec quelques erreurs. Consultez le journal pour plus de détails."
+
+msgid "Archived folders and databases deleted successfully."
+msgstr "Les dossiers et bases de données archivés ont été supprimés avec succès."
+
+msgid "Delete archived folders and databases after archiving"
+msgstr "Supprimer les dossiers et bases de données après l'archivage"
+
+msgid "Updating Networking Table..."
+msgstr "Mise à jour de la table réseau..."
