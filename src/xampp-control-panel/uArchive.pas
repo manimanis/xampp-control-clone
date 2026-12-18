@@ -4,17 +4,17 @@ interface
 
 uses
   GnuGettext, Windows, Messages, SysUtils, Variants, Classes, Graphics,
-  Controls, Forms, Dialogs, StdCtrls, Buttons, CheckLst, uTools
+  Controls, Forms, Dialogs, StdCtrls, Buttons, uTools
   {$IFDEF FPC}, zipper{$ENDIF};
 
 type
   TfArchive = class(TForm)
     lblFolders: TLabel;
-    clbFolders: TCheckListBox;
+    sbFolders: TScrollBox;
     bFoldersAll: TButton;
     bFoldersNone: TButton;
     lblDBs: TLabel;
-    clbDatabases: TCheckListBox;
+    sbDatabases: TScrollBox;
     bDBsAll: TButton;
     bDBsNone: TButton;
     lblUser: TLabel;
@@ -68,10 +68,10 @@ end;
 procedure TfArchive.FormShow(Sender: TObject);
 begin
   ApplyModernTheme(Self);
-  clbFolders.Color := GetThemeCardColor;
-  clbFolders.Font.Color := GetThemeTextColor;
-  clbDatabases.Color := GetThemeCardColor;
-  clbDatabases.Font.Color := GetThemeTextColor;
+  sbFolders.Color := GetThemeCardColor;
+  sbFolders.Font.Color := GetThemeTextColor;
+  sbDatabases.Color := GetThemeCardColor;
+  sbDatabases.Font.Color := GetThemeTextColor;
   LoadFolders;
   LoadDatabases;
 end;
@@ -152,7 +152,7 @@ var
   HtdocsDir: string;
   SR: TSearchRec;
 begin
-  clbFolders.Items.Clear;
+  ClearScrollBoxCheckBoxes(sbFolders);
   HtdocsDir := IncludeTrailingPathDelimiter(BaseDir) + 'htdocs';
   if not DirectoryExists(HtdocsDir) then
     Exit;
@@ -162,7 +162,7 @@ begin
     try
       repeat
         if ((SR.Attr and faDirectory) <> 0) and (SR.Name <> '.') and (SR.Name <> '..') then
-          clbFolders.Items.Add(SR.Name);
+          AddScrollBoxCheckBox(sbFolders, SR.Name);
       until FindNext(SR) <> 0;
     finally
       FindClose(SR);
@@ -177,7 +177,7 @@ var
   SL: TStringList;
   i: Integer;
 begin
-  clbDatabases.Items.Clear;
+  ClearScrollBoxCheckBoxes(sbDatabases);
   lblStatus.Caption := '';
   lblStatus.Font.Color := GetThemeMutedColor;
 
@@ -214,12 +214,13 @@ begin
            (Line <> 'performance_schema') and
            (Line <> 'mysql') and
            (Line <> 'sys') then
-          clbDatabases.Items.Add(Line);
+          AddScrollBoxCheckBox(sbDatabases, Line);
       end;
     finally
       SL.Free;
     end;
-    lblStatus.Caption := Format(_('%d folder(s), %d database(s) available'), [clbFolders.Items.Count, clbDatabases.Items.Count]);
+    lblStatus.Caption := Format(_('%d folder(s), %d database(s) available'),
+      [CountScrollBoxCheckBoxes(sbFolders), CountScrollBoxCheckBoxes(sbDatabases)]);
   end
   else
   begin
@@ -229,35 +230,23 @@ begin
 end;
 
 procedure TfArchive.bFoldersAllClick(Sender: TObject);
-var
-  i: Integer;
 begin
-  for i := 0 to clbFolders.Items.Count - 1 do
-    clbFolders.Checked[i] := True;
+  SetAllScrollBoxCheckBoxes(sbFolders, True);
 end;
 
 procedure TfArchive.bFoldersNoneClick(Sender: TObject);
-var
-  i: Integer;
 begin
-  for i := 0 to clbFolders.Items.Count - 1 do
-    clbFolders.Checked[i] := False;
+  SetAllScrollBoxCheckBoxes(sbFolders, False);
 end;
 
 procedure TfArchive.bDBsAllClick(Sender: TObject);
-var
-  i: Integer;
 begin
-  for i := 0 to clbDatabases.Items.Count - 1 do
-    clbDatabases.Checked[i] := True;
+  SetAllScrollBoxCheckBoxes(sbDatabases, True);
 end;
 
 procedure TfArchive.bDBsNoneClick(Sender: TObject);
-var
-  i: Integer;
 begin
-  for i := 0 to clbDatabases.Items.Count - 1 do
-    clbDatabases.Checked[i] := False;
+  SetAllScrollBoxCheckBoxes(sbDatabases, False);
 end;
 
 procedure TfArchive.bRefreshClick(Sender: TObject);
@@ -333,71 +322,66 @@ var
   i, FolderSel, DBSel: Integer;
   DefaultDir, DumpExe, MysqlExe, TempDir, TempSql, Cmd, OutStr, DBName, FolderPath: string;
   ExitCode: DWORD;
-  TempFiles: TStringList;
+  TempFiles, SelFolders, SelDBs: TStringList;
   DeleteErrors: Boolean;
   {$IFDEF FPC}
   Zip: TZipper;
   {$ENDIF}
 begin
-  FolderSel := 0;
-  for i := 0 to clbFolders.Items.Count - 1 do
-    if clbFolders.Checked[i] then Inc(FolderSel);
-
-  DBSel := 0;
-  for i := 0 to clbDatabases.Items.Count - 1 do
-    if clbDatabases.Checked[i] then Inc(DBSel);
-
-  if (FolderSel = 0) and (DBSel = 0) then
-  begin
-    MessageDlg(_('Please select at least one folder or database to archive.'), mtWarning, [mbOk], 0);
-    Exit;
-  end;
-
-  if (DBSel > 0) and (not fMain.IsMySQLRunning) then
-  begin
-    MessageDlg(_('MySQL must be running to export or import databases.'), mtWarning, [mbOk], 0);
-    Exit;
-  end;
-
-  DefaultDir := BaseDir + 'dbdump';
-  if DirectoryExists(DefaultDir) then
-    SaveDialog.InitialDir := DefaultDir
-  else
-    SaveDialog.InitialDir := BaseDir;
-
-  SaveDialog.FileName := 'xampp_archive_' + FormatDateTime('yyyymmdd_hhnnss', Now) + '.zip';
-  if not SaveDialog.Execute then
-    Exit;
-
-  {$IFDEF FPC}
-  TempFiles := TStringList.Create;
-  Zip := TZipper.Create;
+  SelFolders := TStringList.Create;
+  SelDBs := TStringList.Create;
   try
-    Zip.FileName := SaveDialog.FileName;
+    GetCheckedScrollBoxItems(sbFolders, SelFolders);
+    GetCheckedScrollBoxItems(sbDatabases, SelDBs);
+    FolderSel := SelFolders.Count;
+    DBSel := SelDBs.Count;
 
-    // 1. Add selected htdocs folders
-    for i := 0 to clbFolders.Items.Count - 1 do
+    if (FolderSel = 0) and (DBSel = 0) then
     begin
-      if clbFolders.Checked[i] then
-        AddFolderToZip(Zip, BaseDir + 'htdocs\' + clbFolders.Items[i], 'htdocs/' + clbFolders.Items[i]);
+      MessageDlg(_('Please select at least one folder or database to archive.'), mtWarning, [mbOk], 0);
+      Exit;
     end;
 
-    // 2. Dump selected databases to temp .sql files and add to ZIP
-    if DBSel > 0 then
+    if (DBSel > 0) and (not fMain.IsMySQLRunning) then
     begin
-      DumpExe := BaseDir + 'mysql\bin\mysqldump.exe';
-      if not FileExists(DumpExe) then
-      begin
-        MessageDlg(_('mysqldump.exe not found.'), mtError, [mbOk], 0);
-        Exit;
-      end;
+      MessageDlg(_('MySQL must be running to export or import databases.'), mtWarning, [mbOk], 0);
+      Exit;
+    end;
 
-      TempDir := GetTempDir(False);
-      for i := 0 to clbDatabases.Items.Count - 1 do
+    DefaultDir := BaseDir + 'dbdump';
+    if DirectoryExists(DefaultDir) then
+      SaveDialog.InitialDir := DefaultDir
+    else
+      SaveDialog.InitialDir := BaseDir;
+
+    SaveDialog.FileName := 'xampp_archive_' + FormatDateTime('yyyymmdd_hhnnss', Now) + '.zip';
+    if not SaveDialog.Execute then
+      Exit;
+
+    {$IFDEF FPC}
+    TempFiles := TStringList.Create;
+    Zip := TZipper.Create;
+    try
+      Zip.FileName := SaveDialog.FileName;
+
+      // 1. Add selected htdocs folders
+      for i := 0 to SelFolders.Count - 1 do
+        AddFolderToZip(Zip, BaseDir + 'htdocs\' + SelFolders[i], 'htdocs/' + SelFolders[i]);
+
+      // 2. Dump selected databases to temp .sql files and add to ZIP
+      if DBSel > 0 then
       begin
-        if clbDatabases.Checked[i] then
+        DumpExe := BaseDir + 'mysql\bin\mysqldump.exe';
+        if not FileExists(DumpExe) then
         begin
-          DBName := clbDatabases.Items[i];
+          MessageDlg(_('mysqldump.exe not found.'), mtError, [mbOk], 0);
+          Exit;
+        end;
+
+        TempDir := GetTempDir(False);
+        for i := 0 to SelDBs.Count - 1 do
+        begin
+          DBName := SelDBs[i];
           TempSql := IncludeTrailingPathDelimiter(TempDir) + DBName + '.sql';
           Cmd := '"' + DumpExe + '" -u "' + Trim(eUser.Text) + '" --port=' + IntToStr(Config.ServicePorts.MySQL);
           if ePass.Text <> '' then
@@ -417,44 +401,38 @@ begin
           end;
         end;
       end;
-    end;
 
-    fMain.AddLog('archive', Format(_('Creating ZIP archive "%s"...'), [SaveDialog.FileName]), ltInfo);
-    Zip.ZipAllFiles;
-    fMain.AddLog('archive', Format(_('Archive created successfully: "%s"'), [SaveDialog.FileName]));
+      fMain.AddLog('archive', Format(_('Creating ZIP archive "%s"...'), [SaveDialog.FileName]), ltInfo);
+      Zip.ZipAllFiles;
+      fMain.AddLog('archive', Format(_('Archive created successfully: "%s"'), [SaveDialog.FileName]));
 
-    if cbDeleteAfterArchive.Checked then
-    begin
-      if MessageDlg(
-        _('Archive created successfully!') + #13#10#13#10 +
-        _('Do you want to delete the archived folders and databases?') + #13#10 +
-        _('This action cannot be undone.'),
-        mtConfirmation, [mbYes, mbNo], 0) = mrYes then
+      if cbDeleteAfterArchive.Checked then
       begin
-        DeleteErrors := False;
-        for i := 0 to clbFolders.Items.Count - 1 do
+        if MessageDlg(
+          _('Archive created successfully!') + #13#10#13#10 +
+          _('Do you want to delete the archived folders and databases?') + #13#10 +
+          _('This action cannot be undone.'),
+          mtConfirmation, [mbYes, mbNo], 0) = mrYes then
         begin
-          if clbFolders.Checked[i] then
+          DeleteErrors := False;
+          for i := 0 to SelFolders.Count - 1 do
           begin
-            FolderPath := BaseDir + 'htdocs\' + clbFolders.Items[i];
+            FolderPath := BaseDir + 'htdocs\' + SelFolders[i];
             if DeleteDirectoryRecursive(FolderPath) then
-              fMain.AddLog('archive', Format(_('Deleted folder "%s"'), [clbFolders.Items[i]]))
+              fMain.AddLog('archive', Format(_('Deleted folder "%s"'), [SelFolders[i]]))
             else
             begin
               DeleteErrors := True;
-              fMain.AddLog('archive', Format(_('Failed to delete folder "%s"'), [clbFolders.Items[i]]), ltError);
+              fMain.AddLog('archive', Format(_('Failed to delete folder "%s"'), [SelFolders[i]]), ltError);
             end;
           end;
-        end;
 
-        if DBSel > 0 then
-        begin
-          MysqlExe := BaseDir + 'mysql\bin\mysql.exe';
-          for i := 0 to clbDatabases.Items.Count - 1 do
+          if DBSel > 0 then
           begin
-            if clbDatabases.Checked[i] then
+            MysqlExe := BaseDir + 'mysql\bin\mysql.exe';
+            for i := 0 to SelDBs.Count - 1 do
             begin
-              DBName := clbDatabases.Items[i];
+              DBName := SelDBs[i];
               Cmd := '"' + MysqlExe + '" -u "' + Trim(eUser.Text) + '" --port=' + IntToStr(Config.ServicePorts.MySQL);
               if ePass.Text <> '' then
                 Cmd := Cmd + ' --password="' + ePass.Text + '"';
@@ -468,26 +446,29 @@ begin
               end;
             end;
           end;
+
+          if DeleteErrors then
+            MessageDlg(_('Cleanup completed with some errors. Check the log for details.'), mtWarning, [mbOk], 0)
+          else
+            MessageDlg(_('Archived folders and databases deleted successfully.'), mtInformation, [mbOk], 0);
         end;
+      end
+      else
+        MessageDlg(_('Archive created successfully!'), mtInformation, [mbOk], 0);
 
-        if DeleteErrors then
-          MessageDlg(_('Cleanup completed with some errors. Check the log for details.'), mtWarning, [mbOk], 0)
-        else
-          MessageDlg(_('Archived folders and databases deleted successfully.'), mtInformation, [mbOk], 0);
-      end;
-    end
-    else
-      MessageDlg(_('Archive created successfully!'), mtInformation, [mbOk], 0);
-
-    Close;
+      Close;
+    finally
+      Zip.Free;
+      for i := 0 to TempFiles.Count - 1 do
+        if FileExists(TempFiles[i]) then
+          DeleteFile(TempFiles[i]);
+      TempFiles.Free;
+    end;
+    {$ENDIF}
   finally
-    Zip.Free;
-    for i := 0 to TempFiles.Count - 1 do
-      if FileExists(TempFiles[i]) then
-        DeleteFile(TempFiles[i]);
-    TempFiles.Free;
+    SelFolders.Free;
+    SelDBs.Free;
   end;
-  {$ENDIF}
 end;
 
 procedure TfArchive.bCancelClick(Sender: TObject);

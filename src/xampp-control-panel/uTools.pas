@@ -4,7 +4,7 @@ interface
 
 uses GnuGettext, Classes, Graphics, Windows, SysUtils,
   {$IFDEF FPC}JwaTlHelp32, uFpcCompat,{$ELSE}TlHelp32, JCLSecurity, JCLFileUtils,{$ENDIF}
-  ShellAPI, Forms, Dialogs, IniFiles, Character, StrUtils;
+  ShellAPI, Forms, Dialogs, IniFiles, Character, StrUtils, StdCtrls;
 
 const
   cRunningColor = $00E5FAD1; // Soft emerald badge (#D1FAE5)
@@ -190,10 +190,15 @@ function GetThemeStoppedColor: TColor;
 function GetThemeErrorColor: TColor;
 procedure ScaleGlyphHiDPI(ABitmap: Graphics.TBitmap);
 procedure SetBitBtnIcon(ABtn: TObject; Kind: TButtonIconKind);
+procedure ClearScrollBoxCheckBoxes(AScrollBox: TScrollBox);
+function AddScrollBoxCheckBox(AScrollBox: TScrollBox; const ACaption: string): TCheckBox;
+procedure SetAllScrollBoxCheckBoxes(AScrollBox: TScrollBox; AChecked: Boolean);
+function CountScrollBoxCheckBoxes(AScrollBox: TScrollBox; CheckedOnly: Boolean = False): Integer;
+procedure GetCheckedScrollBoxItems(AScrollBox: TScrollBox; AList: TStrings);
 
 implementation
 
-uses uMain, StdCtrls, ExtCtrls, ComCtrls, Controls, Buttons, CheckLst;
+uses uMain, ExtCtrls, ComCtrls, Controls, Buttons, CheckLst;
 
 function SetWindowTheme(hwnd: HWND; pszSubAppName, pszSubIdList: PWideChar): HRESULT; stdcall; external 'uxtheme.dll';
 
@@ -1221,6 +1226,63 @@ begin
   FreeAndNil(UserConfig.Mercury);
   FreeAndNil(UserConfig.Tomcat);
   inherited;
+end;
+
+procedure ClearScrollBoxCheckBoxes(AScrollBox: TScrollBox);
+begin
+  while AScrollBox.ControlCount > 0 do
+    AScrollBox.Controls[0].Free;
+end;
+
+function AddScrollBoxCheckBox(AScrollBox: TScrollBox; const ACaption: string): TCheckBox;
+var
+  Idx: Integer;
+begin
+  Idx := AScrollBox.ControlCount;
+  Result := TCheckBox.Create(AScrollBox);
+  Result.Parent := AScrollBox;
+  Result.Caption := ACaption;
+  Result.Left := 8;
+  Result.Top := 6 + Idx * 24;
+  Result.AutoSize := True;
+  Result.ParentColor := False;
+  Result.Color := GetThemeCardColor;
+  Result.Font.Color := GetThemeTextColor;
+  if Config.DarkMode then
+  begin
+    SetWindowTheme(Result.Handle, ' ', ' ');
+    Result.Font.Color := GetThemeTextColor;
+  end;
+end;
+
+procedure SetAllScrollBoxCheckBoxes(AScrollBox: TScrollBox; AChecked: Boolean);
+var
+  i: Integer;
+begin
+  for i := 0 to AScrollBox.ControlCount - 1 do
+    if AScrollBox.Controls[i] is TCheckBox then
+      TCheckBox(AScrollBox.Controls[i]).Checked := AChecked;
+end;
+
+function CountScrollBoxCheckBoxes(AScrollBox: TScrollBox; CheckedOnly: Boolean = False): Integer;
+var
+  i: Integer;
+begin
+  Result := 0;
+  for i := 0 to AScrollBox.ControlCount - 1 do
+    if AScrollBox.Controls[i] is TCheckBox then
+      if (not CheckedOnly) or TCheckBox(AScrollBox.Controls[i]).Checked then
+        Inc(Result);
+end;
+
+procedure GetCheckedScrollBoxItems(AScrollBox: TScrollBox; AList: TStrings);
+var
+  i: Integer;
+begin
+  AList.Clear;
+  for i := 0 to AScrollBox.ControlCount - 1 do
+    if (AScrollBox.Controls[i] is TCheckBox) and TCheckBox(AScrollBox.Controls[i]).Checked then
+      AList.Add(TCheckBox(AScrollBox.Controls[i]).Caption);
 end;
 
 initialization

@@ -4,12 +4,12 @@ interface
 
 uses
   GnuGettext, Windows, Messages, SysUtils, Variants, Classes, Graphics,
-  Controls, Forms, Dialogs, StdCtrls, Buttons, CheckLst, uTools;
+  Controls, Forms, Dialogs, StdCtrls, Buttons, uTools;
 
 type
   TfExportDB = class(TForm)
     lblInfo: TLabel;
-    clbDatabases: TCheckListBox;
+    sbDatabases: TScrollBox;
     bRefresh: TButton;
     bSelectAll: TButton;
     bSelectNone: TButton;
@@ -54,8 +54,8 @@ procedure TfExportDB.FormCreate(Sender: TObject);
 begin
   TranslateComponent(Self);
   ApplyModernTheme(Self);
-  clbDatabases.Color := cModernCardColor;
-  clbDatabases.Font.Name := 'Segoe UI';
+  sbDatabases.Color := cModernCardColor;
+  sbDatabases.Font.Name := 'Segoe UI';
   SetBitBtnIcon(bExport, bikExport);
   SetBitBtnIcon(bImport, bikImport);
   SetBitBtnIcon(bCancel, bikClose);
@@ -92,8 +92,8 @@ end;
 procedure TfExportDB.FormShow(Sender: TObject);
 begin
   ApplyModernTheme(Self);
-  clbDatabases.Color := GetThemeCardColor;
-  clbDatabases.Font.Color := GetThemeTextColor;
+  sbDatabases.Color := GetThemeCardColor;
+  sbDatabases.Font.Color := GetThemeTextColor;
   LoadDatabases;
 end;
 
@@ -189,9 +189,9 @@ var
   MysqlExe, Cmd, OutStr, Line: string;
   ExitCode: DWORD;
   SL: TStringList;
-  i: Integer;
+  i, DBCount: Integer;
 begin
-  clbDatabases.Items.Clear;
+  ClearScrollBoxCheckBoxes(sbDatabases);
   lblStatus.Caption := '';
   lblStatus.Font.Color := cModernTextMuted;
   bExport.Enabled := False;
@@ -232,17 +232,18 @@ begin
            (Line <> 'performance_schema') and
            (Line <> 'mysql') and
            (Line <> 'sys') then
-          clbDatabases.Items.Add(Line);
+          AddScrollBoxCheckBox(sbDatabases, Line);
       end;
     finally
       SL.Free;
     end;
 
-    if clbDatabases.Items.Count = 0 then
+    DBCount := CountScrollBoxCheckBoxes(sbDatabases);
+    if DBCount = 0 then
       lblStatus.Caption := _('No user databases found.')
     else
-      lblStatus.Caption := Format(_('%d database(s) available'), [clbDatabases.Items.Count]);
-    bExport.Enabled := clbDatabases.Items.Count > 0;
+      lblStatus.Caption := Format(_('%d database(s) available'), [DBCount]);
+    bExport.Enabled := DBCount > 0;
     bImport.Enabled := True;
   end
   else
@@ -258,19 +259,13 @@ begin
 end;
 
 procedure TfExportDB.bSelectAllClick(Sender: TObject);
-var
-  i: Integer;
 begin
-  for i := 0 to clbDatabases.Items.Count - 1 do
-    clbDatabases.Checked[i] := True;
+  SetAllScrollBoxCheckBoxes(sbDatabases, True);
 end;
 
 procedure TfExportDB.bSelectNoneClick(Sender: TObject);
-var
-  i: Integer;
 begin
-  for i := 0 to clbDatabases.Items.Count - 1 do
-    clbDatabases.Checked[i] := False;
+  SetAllScrollBoxCheckBoxes(sbDatabases, False);
 end;
 
 procedure TfExportDB.bExportClick(Sender: TObject);
@@ -278,135 +273,132 @@ var
   i: Integer;
   SelectedDBs, DumpExe, Cmd, OutStr, DefaultDir: string;
   ExitCode: DWORD;
-  CountSel: Integer;
+  SelList: TStringList;
 begin
   if not fMain.IsMySQLRunning then
   begin
     MessageDlg(_('MySQL must be running to export or import databases.'), mtWarning, [mbOk], 0);
     Exit;
   end;
-  SelectedDBs := '';
-  CountSel := 0;
-  for i := 0 to clbDatabases.Items.Count - 1 do
-  begin
-    if clbDatabases.Checked[i] then
+
+  SelList := TStringList.Create;
+  try
+    GetCheckedScrollBoxItems(sbDatabases, SelList);
+    if SelList.Count = 0 then
     begin
-      SelectedDBs := SelectedDBs + ' "' + clbDatabases.Items[i] + '"';
-      Inc(CountSel);
+      MessageDlg(_('Please select at least one database to export.'), mtWarning, [mbOk], 0);
+      Exit;
     end;
-  end;
 
-  if CountSel = 0 then
-  begin
-    MessageDlg(_('Please select at least one database to export.'), mtWarning, [mbOk], 0);
-    Exit;
-  end;
+    SelectedDBs := '';
+    for i := 0 to SelList.Count - 1 do
+      SelectedDBs := SelectedDBs + ' "' + SelList[i] + '"';
 
-  DumpExe := BaseDir + 'mysql\bin\mysqldump.exe';
-  if not FileExists(DumpExe) then
-  begin
-    MessageDlg(_('mysqldump.exe not found.'), mtError, [mbOk], 0);
-    Exit;
-  end;
+    DumpExe := BaseDir + 'mysql\bin\mysqldump.exe';
+    if not FileExists(DumpExe) then
+    begin
+      MessageDlg(_('mysqldump.exe not found.'), mtError, [mbOk], 0);
+      Exit;
+    end;
 
-  DefaultDir := BaseDir + 'dbdump';
-  if DirectoryExists(DefaultDir) then
-    SaveDialog.InitialDir := DefaultDir
-  else
-    SaveDialog.InitialDir := BaseDir;
+    DefaultDir := BaseDir + 'dbdump';
+    if DirectoryExists(DefaultDir) then
+      SaveDialog.InitialDir := DefaultDir
+    else
+      SaveDialog.InitialDir := BaseDir;
 
-  if CountSel = 1 then
-  begin
-    for i := 0 to clbDatabases.Items.Count - 1 do
-      if clbDatabases.Checked[i] then
-        SaveDialog.FileName := clbDatabases.Items[i] + '_' + FormatDateTime('yyyymmdd_hhnnss', Now) + '.sql';
-  end
-  else
-    SaveDialog.FileName := 'export_' + FormatDateTime('yyyymmdd_hhnnss', Now) + '.sql';
+    if SelList.Count = 1 then
+      SaveDialog.FileName := SelList[0] + '_' + FormatDateTime('yyyymmdd_hhnnss', Now) + '.sql'
+    else
+      SaveDialog.FileName := 'export_' + FormatDateTime('yyyymmdd_hhnnss', Now) + '.sql';
 
-  if not SaveDialog.Execute then
-    Exit;
+    if not SaveDialog.Execute then
+      Exit;
 
-  Cmd := '"' + DumpExe + '" -u "' + Trim(eUser.Text) + '" --port=' + IntToStr(Config.ServicePorts.MySQL);
-  if ePass.Text <> '' then
-    Cmd := Cmd + ' --password="' + ePass.Text + '"';
-  Cmd := Cmd + ' --databases' + SelectedDBs + ' --result-file="' + SaveDialog.FileName + '"';
+    Cmd := '"' + DumpExe + '" -u "' + Trim(eUser.Text) + '" --port=' + IntToStr(Config.ServicePorts.MySQL);
+    if ePass.Text <> '' then
+      Cmd := Cmd + ' --password="' + ePass.Text + '"';
+    Cmd := Cmd + ' --databases' + SelectedDBs + ' --result-file="' + SaveDialog.FileName + '"';
 
-  fMain.AddLog('mysql', Format(_('Exporting database(s): %s'), [Trim(SelectedDBs)]), ltInfo);
-  if RunCommandCapture(Cmd, OutStr, ExitCode) and (ExitCode = 0) and FileExists(SaveDialog.FileName) then
-  begin
-    fMain.AddLog('mysql', Format(_('Database export saved to "%s"'), [SaveDialog.FileName]));
-    MessageDlg(_('Database export completed successfully!'), mtInformation, [mbOk], 0);
-    Close;
-  end
-  else
-  begin
-    fMain.AddLog('mysql', _('Database export failed: ') + Trim(OutStr), ltError);
-    MessageDlg(_('Database export failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+    fMain.AddLog('mysql', Format(_('Exporting database(s): %s'), [Trim(SelectedDBs)]), ltInfo);
+    if RunCommandCapture(Cmd, OutStr, ExitCode) and (ExitCode = 0) and FileExists(SaveDialog.FileName) then
+    begin
+      fMain.AddLog('mysql', Format(_('Database export saved to "%s"'), [SaveDialog.FileName]));
+      MessageDlg(_('Database export completed successfully!'), mtInformation, [mbOk], 0);
+      Close;
+    end
+    else
+    begin
+      fMain.AddLog('mysql', _('Database export failed: ') + Trim(OutStr), ltError);
+      MessageDlg(_('Database export failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+    end;
+  finally
+    SelList.Free;
   end;
 end;
 
 procedure TfExportDB.ImportDatabaseDialog;
 var
-  i, CountSel: Integer;
   TargetDB, MysqlExe, Cmd, OutStr, DefaultDir: string;
   ExitCode: DWORD;
+  SelList: TStringList;
 begin
   if not fMain.IsMySQLRunning then
   begin
     MessageDlg(_('MySQL must be running to export or import databases.'), mtWarning, [mbOk], 0);
     Exit;
   end;
-  TargetDB := '';
-  CountSel := 0;
-  for i := 0 to clbDatabases.Items.Count - 1 do
-  begin
-    if clbDatabases.Checked[i] then
+
+  SelList := TStringList.Create;
+  try
+    GetCheckedScrollBoxItems(sbDatabases, SelList);
+    if SelList.Count > 1 then
     begin
-      TargetDB := clbDatabases.Items[i];
-      Inc(CountSel);
+      MessageDlg(_('Please select at most one target database for import (or none if the SQL file creates/selects the database).'), mtWarning, [mbOk], 0);
+      Exit;
     end;
-  end;
 
-  if CountSel > 1 then
-  begin
-    MessageDlg(_('Please select at most one target database for import (or none if the SQL file creates/selects the database).'), mtWarning, [mbOk], 0);
-    Exit;
-  end;
+    if SelList.Count = 1 then
+      TargetDB := SelList[0]
+    else
+      TargetDB := '';
 
-  MysqlExe := BaseDir + 'mysql\bin\mysql.exe';
-  if not FileExists(MysqlExe) then
-  begin
-    MessageDlg(_('mysql.exe not found.'), mtError, [mbOk], 0);
-    Exit;
-  end;
+    MysqlExe := BaseDir + 'mysql\bin\mysql.exe';
+    if not FileExists(MysqlExe) then
+    begin
+      MessageDlg(_('mysql.exe not found.'), mtError, [mbOk], 0);
+      Exit;
+    end;
 
-  DefaultDir := BaseDir + 'dbdump';
-  if DirectoryExists(DefaultDir) then
-    OpenDialog.InitialDir := DefaultDir
-  else
-    OpenDialog.InitialDir := BaseDir;
+    DefaultDir := BaseDir + 'dbdump';
+    if DirectoryExists(DefaultDir) then
+      OpenDialog.InitialDir := DefaultDir
+    else
+      OpenDialog.InitialDir := BaseDir;
 
-  if not OpenDialog.Execute then
-    Exit;
+    if not OpenDialog.Execute then
+      Exit;
 
-  Cmd := '"' + MysqlExe + '" -u "' + Trim(eUser.Text) + '" --port=' + IntToStr(Config.ServicePorts.MySQL);
-  if ePass.Text <> '' then
-    Cmd := Cmd + ' --password="' + ePass.Text + '"';
-  if TargetDB <> '' then
-    Cmd := Cmd + ' "' + TargetDB + '"';
+    Cmd := '"' + MysqlExe + '" -u "' + Trim(eUser.Text) + '" --port=' + IntToStr(Config.ServicePorts.MySQL);
+    if ePass.Text <> '' then
+      Cmd := Cmd + ' --password="' + ePass.Text + '"';
+    if TargetDB <> '' then
+      Cmd := Cmd + ' "' + TargetDB + '"';
 
-  fMain.AddLog('mysql', Format(_('Importing SQL file "%s"...'), [ExtractFileName(OpenDialog.FileName)]), ltInfo);
-  if RunCommandCapture(Cmd, OutStr, ExitCode, OpenDialog.FileName) and (ExitCode = 0) then
-  begin
-    fMain.AddLog('mysql', _('Database import completed successfully!'));
-    MessageDlg(_('Database import completed successfully!'), mtInformation, [mbOk], 0);
-    LoadDatabases;
-  end
-  else
-  begin
-    fMain.AddLog('mysql', _('Database import failed: ') + Trim(OutStr), ltError);
-    MessageDlg(_('Database import failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+    fMain.AddLog('mysql', Format(_('Importing SQL file "%s"...'), [ExtractFileName(OpenDialog.FileName)]), ltInfo);
+    if RunCommandCapture(Cmd, OutStr, ExitCode, OpenDialog.FileName) and (ExitCode = 0) then
+    begin
+      fMain.AddLog('mysql', _('Database import completed successfully!'));
+      MessageDlg(_('Database import completed successfully!'), mtInformation, [mbOk], 0);
+      LoadDatabases;
+    end
+    else
+    begin
+      fMain.AddLog('mysql', _('Database import failed: ') + Trim(OutStr), ltError);
+      MessageDlg(_('Database import failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+    end;
+  finally
+    SelList.Free;
   end;
 end;
 

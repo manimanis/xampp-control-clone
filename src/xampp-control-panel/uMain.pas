@@ -751,8 +751,8 @@ begin
   reLog.Parent := Self;
   reLog.Left := 9;
   reLog.Top := 272;
-  reLog.Width := 882;
-  reLog.Height := 243;
+  reLog.Width := ClientWidth - 18;
+  reLog.Height := sbMain.Top - reLog.Top - 6;
   reLog.Anchors := [akLeft, akTop, akRight, akBottom];
   reLog.HideSelection := False;
   reLog.ParentFont := False;
