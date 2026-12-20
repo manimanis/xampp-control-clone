@@ -136,9 +136,17 @@ object fArchive: TfArchive
   object lblStatus: TLabel
     Left = 16
     Top = 354
-    Width = 678
+    Width = 440
     Height = 19
     AutoSize = False
+  end
+  object pbProgress: TProgressBar
+    Left = 466
+    Top = 355
+    Width = 228
+    Height = 16
+    TabOrder = 12
+    Visible = False
   end
   object cbDeleteAfterArchive: TCheckBox
     Left = 16

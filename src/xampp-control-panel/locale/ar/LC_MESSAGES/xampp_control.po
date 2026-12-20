@@ -1,0 +1,800 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: XAMPP Control Panel 3.4.0\n"
+"POT-Creation-Date: 2026-12-20 07:42+0100\n"
+"PO-Revision-Date: 2026-12-20 07:42+0100\n"
+"Last-Translator: Mohamed Anis MANI\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Configuration of Control Panel"
+msgstr "إعدادات لوحة التحكم"
+
+msgid "Editor:"
+msgstr "المحرر:"
+
+msgid "Browser (empty = system default)"
+msgstr "المتصفح (فارغ = الافتراضي للنظام)"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Abort"
+msgstr "إلغاء"
+
+msgid "Show debug information"
+msgstr "إظهار معلومات التصحيح"
+
+msgid "Details"
+msgstr "التفاصيل"
+
+msgid "More Details"
+msgstr "مزيد من التفاصيل"
+
+msgid " Autostart of modules "
+msgstr " التشغيل التلقائي للوحدات "
+
+msgid "Selected modules will be started on next launch of the Control Panel."
+msgstr "سيتم تشغيل الوحدات المحددة عند التشغيل التالي للوحة التحكم."
+
+msgid "Apache"
+msgstr "Apache"
+
+msgid "MySQL"
+msgstr "MySQL"
+
+msgid "FileZilla"
+msgstr "FileZilla"
+
+msgid "Mercury"
+msgstr "Mercury"
+
+msgid "Tomcat"
+msgstr "Tomcat"
+
+msgid "Check default ports on startup"
+msgstr "فحص المنافذ الافتراضية عند بدء التشغيل"
+
+msgid "Change Language"
+msgstr "تغيير اللغة"
+
+msgid "User Defined Files"
+msgstr "ملفات مخصصة"
+
+msgid "Enable Tomcat output window"
+msgstr "تفعيل نافذة مخرجات Tomcat"
+
+msgid "Enable FileZilla output window"
+msgstr "تفعيل نافذة مخرجات FileZilla"
+
+msgid "Log Options"
+msgstr "خيارات السجل"
+
+msgid "Service and Port Settings"
+msgstr "إعدادات الخدمات والمنافذ"
+
+msgid "Start Control Panel Minimized"
+msgstr "بدء تشغيل لوحة التحكم مصغّرة"
+
+msgid "exe"
+msgstr "exe"
+
+msgid "Executables (*.exe)|*.exe|All files (*.*)|*.*"
+msgstr "الملفات التنفيذية (*.exe)|*.exe|كل الملفات (*.*)|*.*"
+
+msgid "User-defined log/config-files"
+msgstr "ملفات السجل/الإعدادات المخصصة"
+
+msgid "Enter user defined files. Files must be relative to xampp-basedir!"
+msgstr "أدخل الملفات المخصصة. يجب أن تكون المسارات نسبية إلى مجلد XAMPP!"
+
+msgid "Example: \"apache\\conf\\extra\\httpd-info.conf\""
+msgstr "مثال: \"apache\\conf\\extra\\httpd-info.conf\""
+
+msgid "Config"
+msgstr "إعدادات"
+
+msgid "Logs"
+msgstr "السجلات"
+
+msgid "Help"
+msgstr "مساعدة"
+
+msgid "Programmed by Steffen Strueber"
+msgstr "برمجة Steffen Strueber"
+
+msgid "Enhanced by hackattack142"
+msgstr "تحسين hackattack142"
+
+msgid "Need Help? Visit the XAMPP forums (English):"
+msgstr "هل تحتاج إلى مساعدة؟ زر منتديات XAMPP (بالإنجليزية):"
+
+msgid "Need Help? Visit the XAMPP forums (German):"
+msgstr "هل تحتاج إلى مساعدة؟ زر منتديات XAMPP (بالألمانية):"
+
+msgid "Close"
+msgstr "إغلاق"
+
+msgid "View ReadMe"
+msgstr "عرض ملف ReadMe"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Log Font"
+msgstr "خط السجل"
+
+msgid "Log Font Size"
+msgstr "حجم خط السجل"
+
+msgid "Select Font"
+msgstr "اختيار الخط"
+
+msgid "XAMPP Control Panel v"
+msgstr "لوحة تحكم XAMPP إصدار "
+
+msgid "Services"
+msgstr "الخدمات"
+
+msgid " Modules "
+msgstr " الوحدات "
+
+msgid "PID(s)"
+msgstr "المعرفات (PID)"
+
+msgid "Port(s)"
+msgstr "المنافذ"
+
+msgid "Service"
+msgstr "الخدمة"
+
+msgid "Module"
+msgstr "الوحدة"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Start"
+msgstr "تشغيل"
+
+msgid "Admin"
+msgstr "إدارة"
+
+msgid "Is installed as a Windows Service?"
+msgstr "هل هو مثبّت كخدمة Windows؟"
+
+msgid "Quit"
+msgstr "خروج"
+
+msgid "Explorer"
+msgstr "المستكشف"
+
+msgid "Netstat"
+msgstr "Netstat"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Show / Hide"
+msgstr "إظهار / إخفاء"
+
+msgid "Copy"
+msgstr "نسخ"
+
+msgid "Select All"
+msgstr "تحديد الكل"
+
+msgid "Netstat - TCP Listening sockets"
+msgstr "Netstat - منافذ الاستماع TCP"
+
+msgid "Address"
+msgstr "العنوان"
+
+msgid "Port"
+msgstr "المنفذ"
+
+msgid "PID"
+msgstr "PID"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Refresh"
+msgstr "تحديث"
+
+msgid "Active socket"
+msgstr "مقبس نشط"
+
+msgid "Old socket"
+msgstr "مقبس قديم"
+
+msgid "New socket"
+msgstr "مقبس جديد"
+
+msgid "Service Settings"
+msgstr "إعدادات الخدمات"
+
+msgid "Use this form to set service-specific and default port settings.  You can set the name and default ports the XAMPP Control Panel will check.  Do not include spaces or quotes in names.  This does NOT change the ports that the services and programs use.  You still need to change those in the services' configuration files."
+msgstr "استخدم هذه النافذة لضبط إعدادات الخدمات والمنافذ الافتراضية التي تتحقق منها لوحة التحكم. لا تضع مسافات أو علامات اقتباس في الأسماء. هذا لا يغيّر المنافذ التي تستخدمها الخدمات فعلياً، بل يجب تعديلها في ملفات إعداد كل خدمة."
+
+msgid "Apache Settings"
+msgstr "إعدادات Apache"
+
+msgid "Service Name"
+msgstr "اسم الخدمة"
+
+msgid "Main Port"
+msgstr "المنفذ الرئيسي"
+
+msgid "SSL Port"
+msgstr "منفذ SSL"
+
+msgid "MySQL Settings"
+msgstr "إعدادات MySQL"
+
+msgid "FileZilla Settings"
+msgstr "إعدادات FileZilla"
+
+msgid "Admin Port"
+msgstr "منفذ الإدارة"
+
+msgid "Mercury Settings"
+msgstr "إعدادات Mercury"
+
+msgid "Port 1"
+msgstr "المنفذ 1"
+
+msgid "Port 2"
+msgstr "المنفذ 2"
+
+msgid "Port 3"
+msgstr "المنفذ 3"
+
+msgid "Port 4"
+msgstr "المنفذ 4"
+
+msgid "Port 5"
+msgstr "المنفذ 5"
+
+msgid "Port 6"
+msgstr "المنفذ 6"
+
+msgid "Port 7"
+msgstr "المنفذ 7"
+
+msgid "Tomcat Settings"
+msgstr "إعدادات Tomcat"
+
+msgid "HTTP Port"
+msgstr "منفذ HTTP"
+
+msgid "AJP Port"
+msgstr "منفذ AJP"
+
+msgid "Executing \"%s\" \"%s\""
+msgstr "جارٍ تنفيذ \"%s\" \"%s\""
+
+msgid "Executing \"%s\""
+msgstr "جارٍ تنفيذ \"%s\""
+
+msgid "Service installed"
+msgstr "الخدمة مثبّتة"
+
+msgid "Service not installed"
+msgstr "الخدمة غير مثبّتة"
+
+msgid "Checking for service (name=\"%s\"): %s"
+msgstr "جارٍ التحقق من الخدمة (الاسم=\"%s\"): %s"
+
+msgid "Service Path: %s"
+msgstr "مسار الخدمة: %s"
+
+msgid "%s Service detected with wrong path"
+msgstr "تم اكتشاف خدمة %s بمسار غير صحيح"
+
+msgid "Change XAMPP %s and Control Panel settings or"
+msgstr "قم بتغيير إعدادات XAMPP %s ولوحة التحكم أو"
+
+msgid "Uninstall/disable the other service manually first"
+msgstr "قم بإلغاء تثبيت/تعطيل الخدمة الأخرى يدوياً أولاً"
+
+msgid "Found Path: %s"
+msgstr "المسار الموجود: %s"
+
+msgid "Expected Path: \"%sapache\\bin\\%s\" -k runservice"
+msgstr "المسار المتوقع: \"%sapache\\bin\\%s\" -k runservice"
+
+msgid "Service Path: Service Not Installed"
+msgstr "مسار الخدمة: الخدمة غير مثبّتة"
+
+msgid "Initializing module..."
+msgstr "جارٍ تهيئة الوحدة..."
+
+msgid "Checking for module existence..."
+msgstr "جارٍ التحقق من وجود الوحدة..."
+
+msgid "Problem detected: %s Not Found!"
+msgstr "تم اكتشاف مشكلة: %s غير موجود!"
+
+msgid "Disabling %s buttons"
+msgstr "جارٍ تعطيل أزرار %s"
+
+msgid "Run this program from your XAMPP root directory!"
+msgstr "شغّل هذا البرنامج من المجلد الرئيسي لـ XAMPP!"
+
+msgid "%s Service is disabled."
+msgstr "خدمة %s معطّلة."
+
+msgid "Checking for required tools..."
+msgstr "جارٍ التحقق من الأدوات المطلوبة..."
+
+msgid "Checking default ports..."
+msgstr "جارٍ فحص المنافذ الافتراضية..."
+
+msgid "Portblocker Detected: %s"
+msgstr "تم اكتشاف برنامج يحجز المنفذ: %s"
+
+msgid "Checking for App: %s"
+msgstr "جارٍ التحقق من التطبيق: %s"
+
+msgid "Checking for Service: %s"
+msgstr "جارٍ التحقق من الخدمة: %s"
+
+msgid "Portblocker Path: %s"
+msgstr "مسار البرنامج الحاجز للمنفذ: %s"
+
+msgid "Portblocker Service Path: %s"
+msgstr "مسار الخدمة الحاجزة للمنفذ: %s"
+
+msgid "XAMPP %s is already running on port %d"
+msgstr "XAMPP %s قيد التشغيل بالفعل على المنفذ %d"
+
+msgid "XAMPP %s Service is already running on port %d"
+msgstr "خدمة XAMPP %s قيد التشغيل بالفعل على المنفذ %d"
+
+msgid "Problem detected!"
+msgstr "تم اكتشاف مشكلة!"
+
+msgid "Port %d in use by \"%s\" with PID %d!"
+msgstr "المنفذ %d مستخدم من طرف \"%s\" بالمعرف PID %d!"
+
+msgid "%s WILL NOT start without the configured ports free!"
+msgstr "لن يعمل %s ما لم تكن المنافذ المُعدّة متاحة!"
+
+msgid "You need to uninstall/disable/reconfigure the blocking application"
+msgstr "يجب إلغاء تثبيت أو تعطيل أو إعادة ضبط التطبيق الحاجز"
+
+msgid "or reconfigure %s and the Control Panel to listen on a different port"
+msgstr "أو إعادة ضبط %s ولوحة التحكم للاستماع على منفذ آخر"
+
+msgid "Installing service..."
+msgstr "جارٍ تثبيت الخدمة..."
+
+msgid "Executing \"%s %s\""
+msgstr "جارٍ تنفيذ \"%s %s\""
+
+msgid "Return code: %d"
+msgstr "رمز الإرجاع: %d"
+
+msgid "There may be an error, return code: %d - %s"
+msgstr "قد يكون هناك خطأ، رمز الإرجاع: %d - %s"
+
+msgid "Uninstalling service..."
+msgstr "جارٍ إلغاء تثبيت الخدمة..."
+
+msgid "Attempting to start %s service..."
+msgstr "محاولة تشغيل خدمة %s..."
+
+msgid "Attempting to start %s app..."
+msgstr "محاولة تشغيل تطبيق %s..."
+
+msgid "Attempting to stop %s service..."
+msgstr "محاولة إيقاف خدمة %s..."
+
+msgid "Attempting to stop"
+msgstr "محاولة الإيقاف"
+
+msgid "Problem killing PID %d"
+msgstr "مشكلة في إنهاء العملية PID %d"
+
+msgid "Check that you have the proper privileges"
+msgstr "تأكد من امتلاكك الصلاحيات المناسبة"
+
+msgid "No PIDs found?!"
+msgstr "لم يتم العثور على أي معرف عملية (PID)؟!"
+
+msgid "running"
+msgstr "قيد التشغيل"
+
+msgid "stopped"
+msgstr "متوقف"
+
+msgid "Status change detected:"
+msgstr "تم اكتشاف تغيّر في الحالة:"
+
+msgid "Error: %s shutdown unexpectedly."
+msgstr "خطأ: توقف %s بشكل غير متوقع."
+
+msgid "This may be due to a blocked port, missing dependencies, "
+msgstr "قد يكون ذلك بسبب منفذ محجوز، أو نقص في التبعيات، "
+
+msgid "improper privileges, a crash, or a shutdown by another method."
+msgstr "أو صلاحيات غير كافية، أو عطل مفاجئ، أو إيقاف بطريقة أخرى."
+
+msgid "Press the Logs button to view error logs and check"
+msgstr "اضغط على زر السجلات لعرض سجلات الأخطاء وتفقد"
+
+msgid "the Windows Event Viewer for more clues"
+msgstr "عارض أحداث Windows لمزيد من التفاصيل"
+
+msgid "If you need more help, copy and post this"
+msgstr "إذا كنت بحاجة لمزيد من المساعدة، انسخ هذا"
+
+msgid "entire log window on the forums"
+msgstr "وأرسله في المنتديات"
+
+msgid "Stop"
+msgstr "إيقاف"
+
+msgid "Autostart aborted: %s is already running"
+msgstr "تم إلغاء التشغيل التلقائي: %s قيد التشغيل بالفعل"
+
+msgid "Autostart active: starting..."
+msgstr "التشغيل التلقائي مفعّل: جارٍ البدء..."
+
+msgid "Expected Path: \"%sFileZillaFTP\\%s\""
+msgstr "المسار المتوقع: \"%sFileZillaFTP\\%s\""
+
+msgid "Checking for alternate module existence..."
+msgstr "جارٍ التحقق من وجود وحدة بديلة..."
+
+msgid "Port %d in use by \"%s\"!"
+msgstr "المنفذ %d مستخدم من طرف \"%s\"!"
+
+msgid "Setting Service Name..."
+msgstr "جارٍ تعيين اسم الخدمة..."
+
+msgid "Setting Service Display Name..."
+msgstr "جارٍ تعيين اسم العرض للخدمة..."
+
+msgid "Attempting to stop %s app..."
+msgstr "محاولة إيقاف تطبيق %s..."
+
+msgid "Restart application to apply changes!"
+msgstr "أعد تشغيل التطبيق لتطبيق التغييرات!"
+
+msgid "Services cannot be installed or uninstalled while the service is running!"
+msgstr "لا يمكن تثبيت أو إلغاء تثبيت الخدمة أثناء تشغيلها!"
+
+msgid "Click Yes to uninstall the %s service"
+msgstr "انقر على نعم لإلغاء تثبيت خدمة %s"
+
+msgid "Click Yes to install the %s service"
+msgstr "انقر على نعم لتثبيت خدمة %s"
+
+msgid "Service was NOT (un)installed!"
+msgstr "لم يتم تثبيت أو إلغاء تثبيت الخدمة!"
+
+msgid "One possible reason for failure: On windows security box you !!!MUST UNCHECK!!! the \"Protect my computer and data from unauthorized program activity\" checkbox!!!"
+msgstr "أحد الأسباب المحتملة للفشل: في نافذة أمان Windows يجب إلغاء تحديد خيار حماية الحاسوب والبيانات!"
+
+msgid "Successful!"
+msgstr "تم بنجاح!"
+
+msgid "<Browse>"
+msgstr "<استعراض>"
+
+msgid "Mercury cannot be run as service!"
+msgstr "لا يمكن تشغيل Mercury كخدمة!"
+
+msgid "File \"%s\" not found. Should it be created now?"
+msgstr "الملف \"%s\" غير موجود. هل تريد إنشاءه الآن؟"
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "User defined"
+msgstr "معرّف من المستخدم"
+
+msgid "Executing %s %s"
+msgstr "جارٍ تنفيذ %s %s"
+
+msgid "Initializing Control Panel"
+msgstr "جارٍ تهيئة لوحة التحكم"
+
+msgid "Windows Version: %s %s %s"
+msgstr "إصدار Windows: %s %s %s"
+
+msgid "WARNING: Your Operating System is too old and is not supported"
+msgstr "تحذير: نظام التشغيل قديم جداً وغير مدعوم"
+
+msgid "Running with Administrator rights - good!"
+msgstr "التشغيل بصلاحيات المسؤول - ممتاز!"
+
+msgid "You are not running with administrator rights! This will work for"
+msgstr "أنت لا تشغّل التطبيق بصلاحيات المسؤول! سيعمل هذا في"
+
+msgid "most application stuff but whenever you do something with services"
+msgstr "معظم المهام ولكن عند التعامل مع الخدمات"
+
+msgid "there will be a security dialogue or things will break! So think "
+msgstr "ستظهر نافذة أمان أو قد تفشل بعض الإجراءات! لذا فكّر"
+
+msgid "about running this application with administrator rights!"
+msgstr "في تشغيل هذا التطبيق بصلاحيات المسؤول!"
+
+msgid "XAMPP Installation Directory: \"%s\""
+msgstr "مجلد تثبيت XAMPP: \"%s\""
+
+msgid "WARNING: Your install directory contains spaces.  This may break programs/scripts"
+msgstr "تحذير: مسار التثبيت يحتوي على مسافات. قد يسبب ذلك مشاكل للبرامج والسكربتات"
+
+msgid "WARNING: Your install directory contains special characters.  This may break programs/scripts"
+msgstr "تحذير: مسار التثبيت يحتوي على رموز خاصة. قد يسبب ذلك مشاكل للبرامج والسكربتات"
+
+msgid "Checking for prerequisites"
+msgstr "جارٍ التحقق من المتطلبات"
+
+msgid "Required XAMPP prerequisite not found!"
+msgstr "متطلب XAMPP الأساسي غير موجود!"
+
+msgid "You do not appear to have the Microsoft Visual C++ 2008 Runtimes installed"
+msgstr "يبدو أن حزمة Microsoft Visual C++ 2008 Runtimes غير مثبّتة"
+
+msgid "This is required for XAMPP to fully function"
+msgstr "هذا مطلوب لكي يعمل XAMPP بشكل كامل"
+
+msgid "All prerequisites found"
+msgstr "تم العثور على جميع المتطلبات"
+
+msgid "VC++ checking is disabled"
+msgstr "تم تعطيل التحقق من VC++"
+
+msgid "Initializing Modules"
+msgstr "جارٍ تهيئة الوحدات"
+
+msgid "The %s module is disabled"
+msgstr "الوحدة %s معطّلة"
+
+msgid "Enabling autostart for module \"%s\""
+msgstr "تفعيل التشغيل التلقائي للوحدة \"%s\""
+
+msgid "Starting"
+msgstr "جارٍ البدء"
+
+msgid "Control Panel Ready"
+msgstr "لوحة التحكم جاهزة"
+
+msgid "Deinitializing Modules"
+msgstr "جارٍ إنهاء الوحدات"
+
+msgid "Deinitializing Control Panel"
+msgstr "جارٍ إغلاق لوحة التحكم"
+
+msgid "Expected Path: %smysql\\bin\\%s --defaults-file=%smysql\\bin\\my.ini %s"
+msgstr "المسار المتوقع: %smysql\\bin\\%s --defaults-file=%smysql\\bin\\my.ini %s"
+
+msgid "New listening socket: %s:%d"
+msgstr "مقبس استماع جديد: %s:%d"
+
+msgid "Listening socket closed: %s:%d"
+msgstr "تم إغلاق مقبس الاستماع: %s:%d"
+
+msgid "unknown program"
+msgstr "برنامج غير معروف"
+
+msgid "Deleting PID-entry %d: %s"
+msgstr "حذف سجل PID %d: %s"
+
+msgid "Creating PID-entry %d: %s"
+msgstr "إنشاء سجل PID %d: %s"
+
+msgid "Searching for service %s"
+msgstr "جارٍ البحث عن الخدمة %s"
+
+msgid "Found service, attempting to start"
+msgstr "تم العثور على الخدمة، محاولة التشغيل"
+
+msgid "Return Code %d"
+msgstr "رمز الإرجاع %d"
+
+msgid "Found service, attempting to stop"
+msgstr "تم العثور على الخدمة، محاولة الإيقاف"
+
+msgid "Expected Path: %stomcat\\bin\\%s //RS//%s"
+msgstr "المسار المتوقع: %stomcat\\bin\\%s //RS//%s"
+
+msgid "Problem detected: Required Tool catalina_start.bat Not Found!"
+msgstr "تم اكتشاف مشكلة: الأداة المطلوبة catalina_start.bat غير موجودة!"
+
+msgid "Problem detected: Required Tool catalina_stop.bat Not Found!"
+msgstr "تم اكتشاف مشكلة: الأداة المطلوبة catalina_stop.bat غير موجودة!"
+
+msgid "Problem detected: Required Tool catalina_service.bat Not Found!"
+msgstr "تم اكتشاف مشكلة: الأداة المطلوبة catalina_service.bat غير موجودة!"
+
+msgid "Java is already running on port %d!"
+msgstr "Java قيد التشغيل بالفعل على المنفذ %d!"
+
+msgid "Is %s already running?"
+msgstr "هل %s قيد التشغيل بالفعل؟"
+
+msgid "%s Service Install stopped with errors, return code: %d"
+msgstr "توقف تثبيت خدمة %s بأخطاء، رمز الإرجاع: %d"
+
+msgid "Make sure you have Java JDK or JRE installed and the required ports are free"
+msgstr "تأكد من تثبيت Java JDK أو JRE ومن توفر المنافذ المطلوبة"
+
+msgid "Check the \"/xampp/tomcat/logs\" folder for more information"
+msgstr "تحقق من مجلد \"/xampp/tomcat/logs\" لمزيد من المعلومات"
+
+msgid "%s Service Uninstall stopped with errors, return code: %d"
+msgstr "توقف إلغاء تثبيت خدمة %s بأخطاء، رمز الإرجاع: %d"
+
+msgid "%s Started/Stopped with errors, return code: %d"
+msgstr "تم تشغيل/إيقاف %s بأخطاء، رمز الإرجاع: %d"
+
+msgid "Attempting to stop %s"
+msgstr "محاولة إيقاف %s"
+
+msgid "htdocs Folder"
+msgstr "مجلد htdocs"
+
+msgid "Web Root"
+msgstr "جذر الويب"
+
+msgid "phpMyAdmin"
+msgstr "phpMyAdmin"
+
+msgid "Export DB"
+msgstr "تصدير قاعدة بيانات"
+
+msgid "Select the database(s) to export:"
+msgstr "اختر قاعدة (قواعد) البيانات المراد تصديرها:"
+
+msgid "User:"
+msgstr "المستخدم:"
+
+msgid "Password:"
+msgstr "كلمة المرور:"
+
+msgid "Deselect All"
+msgstr "إلغاء تحديد الكل"
+
+msgid "Export"
+msgstr "تصدير"
+
+msgid "mysql.exe not found."
+msgstr "لم يتم العثور على mysql.exe."
+
+msgid "No user databases found."
+msgstr "لم يتم العثور على قواعد بيانات للمستخدم."
+
+msgid "%d database(s) available"
+msgstr "%d قاعدة بيانات متاحة"
+
+msgid "Unable to connect to MySQL. Make sure MySQL is running."
+msgstr "تعذّر الاتصال بـ MySQL. تأكد من أن MySQL قيد التشغيل."
+
+msgid "Please select at least one database to export."
+msgstr "يرجى تحديد قاعدة بيانات واحدة على الأقل للتصدير."
+
+msgid "mysqldump.exe not found."
+msgstr "لم يتم العثور على mysqldump.exe."
+
+msgid "Exporting database(s): %s"
+msgstr "جارٍ تصدير قاعدة (قواعد) البيانات: %s"
+
+msgid "Database export saved to \"%s\""
+msgstr "تم حفظ تصدير قاعدة البيانات في \"%s\""
+
+msgid "Database export completed successfully!"
+msgstr "تم تصدير قاعدة البيانات بنجاح!"
+
+msgid "Database export failed: "
+msgstr "فشل تصدير قاعدة البيانات: "
+
+msgid "Database export failed!"
+msgstr "فشل تصدير قاعدة البيانات!"
+
+msgid "Dark Mode"
+msgstr "الوضع الداكن"
+
+msgid "Import DB"
+msgstr "استيراد قاعدة بيانات"
+
+msgid "Import (.sql)"
+msgstr "استيراد (.sql)"
+
+msgid "Please select at most one target database for import (or none if the SQL file creates/selects the database)."
+msgstr "يرجى تحديد قاعدة بيانات مستهدفة واحدة كحد أقصى للاستيراد (أو عدم تحديد أي قاعدة إذا كان ملف SQL ينشئها)."
+
+msgid "Importing SQL file \"%s\"..."
+msgstr "جارٍ استيراد ملف SQL \"%s\"..."
+
+msgid "Database import completed successfully!"
+msgstr "تم استيراد قاعدة البيانات بنجاح!"
+
+msgid "Database import failed: "
+msgstr "فشل استيراد قاعدة البيانات: "
+
+msgid "Database import failed!"
+msgstr "فشل استيراد قاعدة البيانات!"
+
+msgid "Modernized by Mohamed Anis MANI"
+msgstr "تحديث وتطوير Mohamed Anis MANI"
+
+msgid "MySQL must be running to export or import databases."
+msgstr "يجب أن يكون MySQL قيد التشغيل لتصدير أو استيراد قواعد البيانات."
+
+msgid "Select target database (optional) and import a .sql file:"
+msgstr "اختر قاعدة البيانات المستهدفة (اختياري) واستورد ملف .sql:"
+
+msgid "Archive (.zip)"
+msgstr "أرشفة (.zip)"
+
+msgid "Working folders (htdocs):"
+msgstr "مجلدات العمل (htdocs):"
+
+msgid "MySQL databases:"
+msgstr "قواعد بيانات MySQL:"
+
+msgid "MySQL is not running (only folders can be archived)."
+msgstr "MySQL غير مشغّل (يمكن أرشفة المجلدات فقط)."
+
+msgid "%d folder(s), %d database(s) available"
+msgstr "%d مجلد(ات)، %d قاعدة بيانات متاحة"
+
+msgid "Unable to list MySQL databases."
+msgstr "تعذّر عرض قائمة قواعد بيانات MySQL."
+
+msgid "Please select at least one folder or database to archive."
+msgstr "يرجى تحديد مجلد واحد أو قاعدة بيانات واحدة على الأقل للأرشفة."
+
+msgid "Failed to dump database \"%s\": %s"
+msgstr "فشل تفريغ قاعدة البيانات \"%s\": %s"
+
+msgid "Failed to dump database \"%s\"!"
+msgstr "فشل تفريغ قاعدة البيانات \"%s\"!"
+
+msgid "Creating ZIP archive \"%s\"..."
+msgstr "جارٍ إنشاء أرشيف ZIP \"%s\"..."
+
+msgid "Archive created successfully: \"%s\""
+msgstr "تم إنشاء الأرشيف بنجاح: \"%s\""
+
+msgid "Archive created successfully!"
+msgstr "تم إنشاء الأرشيف بنجاح!"
+
+msgid "Do you want to delete the archived folders and databases?"
+msgstr "هل تريد حذف المجلدات وقواعد البيانات المؤرشفة؟"
+
+msgid "This action cannot be undone."
+msgstr "لا يمكن التراجع عن هذا الإجراء."
+
+msgid "Deleted folder \"%s\""
+msgstr "تم حذف المجلد \"%s\""
+
+msgid "Failed to delete folder \"%s\""
+msgstr "فشل حذف المجلد \"%s\""
+
+msgid "Dropped database \"%s\""
+msgstr "تم حذف قاعدة البيانات \"%s\""
+
+msgid "Failed to drop database \"%s\": %s"
+msgstr "فشل حذف قاعدة البيانات \"%s\": %s"
+
+msgid "Cleanup completed with some errors. Check the log for details."
+msgstr "اكتمل التنظيف مع بعض الأخطاء. راجع السجل للتفاصيل."
+
+msgid "Archived folders and databases deleted successfully."
+msgstr "تم حذف المجلدات وقواعد البيانات المؤرشفة بنجاح."
+
+msgid "Delete archived folders and databases after archiving"
+msgstr "حذف المجلدات وقواعد البيانات بعد الأرشفة"
+
+msgid "Updating Networking Table..."
+msgstr "جارٍ تحديث جدول الشبكة..."

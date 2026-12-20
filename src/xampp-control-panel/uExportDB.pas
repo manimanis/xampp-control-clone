@@ -4,7 +4,7 @@ interface
 
 uses
   GnuGettext, Windows, Messages, SysUtils, Variants, Classes, Graphics,
-  Controls, Forms, Dialogs, StdCtrls, Buttons, uTools;
+  Controls, Forms, Dialogs, StdCtrls, Buttons, ComCtrls, uTools;
 
 type
   TfExportDB = class(TForm)
@@ -18,6 +18,7 @@ type
     lblPass: TLabel;
     ePass: TEdit;
     lblStatus: TLabel;
+    pbProgress: TProgressBar;
     bExport: TBitBtn;
     bImport: TBitBtn;
     bCancel: TBitBtn;
@@ -33,7 +34,7 @@ type
     procedure bImportClick(Sender: TObject);
     procedure bCancelClick(Sender: TObject);
   private
-    function RunCommandCapture(const CmdLine: string; out OutputStr: string; out ExitCode: DWORD; const InputFile: string = ''; CaptureStdErr: Boolean = True): Boolean;
+    procedure SetBusyState(Busy: Boolean);
     procedure LoadDatabases;
   public
     procedure ImportDatabaseDialog;
@@ -106,82 +107,21 @@ begin
   end;
 end;
 
-function TfExportDB.RunCommandCapture(const CmdLine: string; out OutputStr: string; out ExitCode: DWORD; const InputFile: string = ''; CaptureStdErr: Boolean = True): Boolean;
-var
-  SA: TSecurityAttributes;
-  ReadPipe, WritePipe, InFileHandle: THandle;
-  SI: TStartupInfo;
-  PI: TProcessInformation;
-  Buffer: array[0..4095] of AnsiChar;
-  BytesRead: DWORD;
-  Cmd: string;
-  Chunk: AnsiString;
+procedure TfExportDB.SetBusyState(Busy: Boolean);
 begin
-  Result := False;
-  OutputStr := '';
-  ExitCode := 1;
-  InFileHandle := INVALID_HANDLE_VALUE;
-
-  SA.nLength := SizeOf(TSecurityAttributes);
-  SA.bInheritHandle := True;
-  SA.lpSecurityDescriptor := nil;
-
-  if InputFile <> '' then
-  begin
-    InFileHandle := CreateFile(PChar(InputFile), GENERIC_READ, FILE_SHARE_READ, @SA, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
-    if InFileHandle = INVALID_HANDLE_VALUE then
-      Exit;
-  end;
-
-  if not CreatePipe(ReadPipe, WritePipe, @SA, 0) then
-  begin
-    if InFileHandle <> INVALID_HANDLE_VALUE then
-      CloseHandle(InFileHandle);
-    Exit;
-  end;
-  try
-    SetHandleInformation(ReadPipe, HANDLE_FLAG_INHERIT, 0);
-
-    FillChar(SI, SizeOf(SI), 0);
-    SI.cb := SizeOf(SI);
-    SI.dwFlags := STARTF_USESHOWWINDOW or STARTF_USESTDHANDLES;
-    SI.wShowWindow := SW_HIDE;
-    SI.hStdOutput := WritePipe;
-    if CaptureStdErr then
-      SI.hStdError := WritePipe
-    else
-      SI.hStdError := GetStdHandle(STD_ERROR_HANDLE);
-    if InFileHandle <> INVALID_HANDLE_VALUE then
-      SI.hStdInput := InFileHandle;
-
-    FillChar(PI, SizeOf(PI), 0);
-    Cmd := CmdLine;
-    UniqueString(Cmd);
-
-    if CreateProcess(nil, PChar(Cmd), nil, nil, True, CREATE_NO_WINDOW, nil, PChar(BaseDir), SI, PI) then
-    begin
-      CloseHandle(WritePipe);
-      WritePipe := 0;
-
-      while ReadFile(ReadPipe, Buffer, SizeOf(Buffer) - 1, BytesRead, nil) and (BytesRead > 0) do
-      begin
-        SetString(Chunk, Buffer, BytesRead);
-        OutputStr := OutputStr + string(Chunk);
-      end;
-
-      WaitForSingleObject(PI.hProcess, INFINITE);
-      GetExitCodeProcess(PI.hProcess, ExitCode);
-      CloseHandle(PI.hProcess);
-      CloseHandle(PI.hThread);
-      Result := True;
-    end;
-  finally
-    if InFileHandle <> INVALID_HANDLE_VALUE then
-      CloseHandle(InFileHandle);
-    if WritePipe <> 0 then
-      CloseHandle(WritePipe);
-    CloseHandle(ReadPipe);
-  end;
+  bExport.Enabled := not Busy;
+  bImport.Enabled := not Busy;
+  bCancel.Enabled := not Busy;
+  bRefresh.Enabled := not Busy;
+  bSelectAll.Enabled := not Busy;
+  bSelectNone.Enabled := not Busy;
+  lblStatus.Visible := not Busy;
+  pbProgress.Visible := Busy;
+  if Busy then
+    Screen.Cursor := crHourGlass
+  else
+    Screen.Cursor := crDefault;
+  Application.ProcessMessages;
 end;
 
 procedure TfExportDB.LoadDatabases;
@@ -321,16 +261,23 @@ begin
     Cmd := Cmd + ' --databases' + SelectedDBs + ' --result-file="' + SaveDialog.FileName + '"';
 
     fMain.AddLog('mysql', Format(_('Exporting database(s): %s'), [Trim(SelectedDBs)]), ltInfo);
-    if RunCommandCapture(Cmd, OutStr, ExitCode) and (ExitCode = 0) and FileExists(SaveDialog.FileName) then
-    begin
-      fMain.AddLog('mysql', Format(_('Database export saved to "%s"'), [SaveDialog.FileName]));
-      MessageDlg(_('Database export completed successfully!'), mtInformation, [mbOk], 0);
-      Close;
-    end
-    else
-    begin
-      fMain.AddLog('mysql', _('Database export failed: ') + Trim(OutStr), ltError);
-      MessageDlg(_('Database export failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+    SetBusyState(True);
+    try
+      if RunCommandCapture(Cmd, OutStr, ExitCode) and (ExitCode = 0) and FileExists(SaveDialog.FileName) then
+      begin
+        SetBusyState(False);
+        fMain.AddLog('mysql', Format(_('Database export saved to "%s"'), [SaveDialog.FileName]));
+        MessageDlg(_('Database export completed successfully!'), mtInformation, [mbOk], 0);
+        Close;
+      end
+      else
+      begin
+        SetBusyState(False);
+        fMain.AddLog('mysql', _('Database export failed: ') + Trim(OutStr), ltError);
+        MessageDlg(_('Database export failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+      end;
+    finally
+      SetBusyState(False);
     end;
   finally
     SelList.Free;
@@ -386,16 +333,23 @@ begin
       Cmd := Cmd + ' "' + TargetDB + '"';
 
     fMain.AddLog('mysql', Format(_('Importing SQL file "%s"...'), [ExtractFileName(OpenDialog.FileName)]), ltInfo);
-    if RunCommandCapture(Cmd, OutStr, ExitCode, OpenDialog.FileName) and (ExitCode = 0) then
-    begin
-      fMain.AddLog('mysql', _('Database import completed successfully!'));
-      MessageDlg(_('Database import completed successfully!'), mtInformation, [mbOk], 0);
-      LoadDatabases;
-    end
-    else
-    begin
-      fMain.AddLog('mysql', _('Database import failed: ') + Trim(OutStr), ltError);
-      MessageDlg(_('Database import failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+    SetBusyState(True);
+    try
+      if RunCommandCapture(Cmd, OutStr, ExitCode, OpenDialog.FileName) and (ExitCode = 0) then
+      begin
+        SetBusyState(False);
+        fMain.AddLog('mysql', _('Database import completed successfully!'));
+        MessageDlg(_('Database import completed successfully!'), mtInformation, [mbOk], 0);
+        LoadDatabases;
+      end
+      else
+      begin
+        SetBusyState(False);
+        fMain.AddLog('mysql', _('Database import failed: ') + Trim(OutStr), ltError);
+        MessageDlg(_('Database import failed!') + #13#10 + Trim(OutStr), mtError, [mbOk], 0);
+      end;
+    finally
+      SetBusyState(False);
     end;
   finally
     SelList.Free;

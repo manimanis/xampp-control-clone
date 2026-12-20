@@ -760,6 +760,7 @@ begin
   reLog.TabOrder := 8;
   reLog.WordWrap := False;
   reLog.ReadOnly := True;
+  reLog.BiDiMode := bdLeftToRight;
   {$ENDIF}
   TranslateComponent(Self);
   ApplyTheme;
@@ -821,10 +822,7 @@ begin
   xamppVersion := TryGuessXamppVersion;
   AddLog('XAMPP Version: ' + xamppVersion);
 
-  if cCompileDate <> '' then
-    CCVersion := GlobalProgramversion + Format(' [ Compiled: %s ]', [cCompileDate])
-  else
-    CCVersion := GlobalProgramversion;
+  CCVersion := GlobalProgramversion + Format(' [ Compiled: %s ]', [cCompileDate]);
   AddLog('Control Panel Version: ' + CCVersion);
 
   Caption := 'XAMPP Control Panel v' + GlobalProgramversion + Format('  [ Compiled: %s ]', [cCompileDate]);

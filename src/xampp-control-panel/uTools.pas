@@ -195,6 +195,7 @@ function AddScrollBoxCheckBox(AScrollBox: TScrollBox; const ACaption: string): T
 procedure SetAllScrollBoxCheckBoxes(AScrollBox: TScrollBox; AChecked: Boolean);
 function CountScrollBoxCheckBoxes(AScrollBox: TScrollBox; CheckedOnly: Boolean = False): Integer;
 procedure GetCheckedScrollBoxItems(AScrollBox: TScrollBox; AList: TStrings);
+function RunCommandCapture(const CmdLine: string; out OutputStr: string; out ExitCode: DWORD; const InputFile: string = ''; CaptureStdErr: Boolean = True): Boolean;
 
 implementation
 
@@ -956,6 +957,10 @@ begin
     Exit;
   if (Config <> nil) and Config.DarkMode then
     EnableDarkModeForApp;
+  if (Config <> nil) and (Config.Language = 'ar') then
+    AForm.BiDiMode := bdRightToLeft
+  else
+    AForm.BiDiMode := bdLeftToRight;
   AForm.Color := GetThemeBgColor;
   AForm.Font.Name := 'Segoe UI';
   AForm.Font.Color := GetThemeTextColor;
@@ -1283,6 +1288,107 @@ begin
   for i := 0 to AScrollBox.ControlCount - 1 do
     if (AScrollBox.Controls[i] is TCheckBox) and TCheckBox(AScrollBox.Controls[i]).Checked then
       AList.Add(TCheckBox(AScrollBox.Controls[i]).Caption);
+end;
+
+function RunCommandCapture(const CmdLine: string; out OutputStr: string; out ExitCode: DWORD; const InputFile: string = ''; CaptureStdErr: Boolean = True): Boolean;
+var
+  SA: TSecurityAttributes;
+  ReadPipe, WritePipe, InFileHandle: THandle;
+  SI: TStartupInfo;
+  PI: TProcessInformation;
+  Buffer: array[0..4095] of AnsiChar;
+  BytesRead, Avail: DWORD;
+  Cmd: string;
+  Chunk: AnsiString;
+begin
+  Result := False;
+  OutputStr := '';
+  ExitCode := 1;
+  InFileHandle := INVALID_HANDLE_VALUE;
+
+  SA.nLength := SizeOf(TSecurityAttributes);
+  SA.bInheritHandle := True;
+  SA.lpSecurityDescriptor := nil;
+
+  if InputFile <> '' then
+  begin
+    InFileHandle := CreateFile(PChar(InputFile), GENERIC_READ, FILE_SHARE_READ, @SA, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+    if InFileHandle = INVALID_HANDLE_VALUE then
+      Exit;
+  end;
+
+  if not CreatePipe(ReadPipe, WritePipe, @SA, 0) then
+  begin
+    if InFileHandle <> INVALID_HANDLE_VALUE then
+      CloseHandle(InFileHandle);
+    Exit;
+  end;
+  try
+    SetHandleInformation(ReadPipe, HANDLE_FLAG_INHERIT, 0);
+
+    FillChar(SI, SizeOf(SI), 0);
+    SI.cb := SizeOf(SI);
+    SI.dwFlags := STARTF_USESHOWWINDOW or STARTF_USESTDHANDLES;
+    SI.wShowWindow := SW_HIDE;
+    SI.hStdOutput := WritePipe;
+    if CaptureStdErr then
+      SI.hStdError := WritePipe
+    else
+      SI.hStdError := GetStdHandle(STD_ERROR_HANDLE);
+    if InFileHandle <> INVALID_HANDLE_VALUE then
+      SI.hStdInput := InFileHandle;
+
+    FillChar(PI, SizeOf(PI), 0);
+    Cmd := CmdLine;
+    UniqueString(Cmd);
+
+    if CreateProcess(nil, PChar(Cmd), nil, nil, True, CREATE_NO_WINDOW, nil, PChar(BaseDir), SI, PI) then
+    begin
+      CloseHandle(WritePipe);
+      WritePipe := 0;
+
+      repeat
+        Avail := 0;
+        if PeekNamedPipe(ReadPipe, nil, 0, nil, @Avail, nil) and (Avail > 0) then
+        begin
+          if ReadFile(ReadPipe, Buffer, SizeOf(Buffer) - 1, BytesRead, nil) and (BytesRead > 0) then
+          begin
+            SetString(Chunk, Buffer, BytesRead);
+            OutputStr := OutputStr + string(Chunk);
+          end;
+        end
+        else
+        begin
+          if WaitForSingleObject(PI.hProcess, 30) <> WAIT_TIMEOUT then
+          begin
+            while PeekNamedPipe(ReadPipe, nil, 0, nil, @Avail, nil) and (Avail > 0) do
+            begin
+              if ReadFile(ReadPipe, Buffer, SizeOf(Buffer) - 1, BytesRead, nil) and (BytesRead > 0) then
+              begin
+                SetString(Chunk, Buffer, BytesRead);
+                OutputStr := OutputStr + string(Chunk);
+              end
+              else
+                Break;
+            end;
+            Break;
+          end;
+          Application.ProcessMessages;
+        end;
+      until False;
+
+      GetExitCodeProcess(PI.hProcess, ExitCode);
+      CloseHandle(PI.hProcess);
+      CloseHandle(PI.hThread);
+      Result := True;
+    end;
+  finally
+    if InFileHandle <> INVALID_HANDLE_VALUE then
+      CloseHandle(InFileHandle);
+    if WritePipe <> 0 then
+      CloseHandle(WritePipe);
+    CloseHandle(ReadPipe);
+  end;
 end;
 
 initialization

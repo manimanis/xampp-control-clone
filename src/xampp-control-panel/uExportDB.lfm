@@ -101,6 +101,15 @@ object fExportDB: TfExportDB
     Height = 19
     AutoSize = False
   end
+  object pbProgress: TProgressBar
+    Left = 16
+    Top = 304
+    Width = 408
+    Height = 16
+    Style = pbstMarquee
+    TabOrder = 9
+    Visible = False
+  end
   object bImport: TBitBtn
     Left = 16
     Top = 328

@@ -4,7 +4,7 @@ interface
 
 uses
   GnuGettext, Windows, Messages, SysUtils, Variants, Classes, Graphics,
-  Controls, Forms, Dialogs, StdCtrls, Buttons, uTools
+  Controls, Forms, Dialogs, StdCtrls, Buttons, ComCtrls, uTools
   {$IFDEF FPC}, zipper{$ENDIF};
 
 type
@@ -23,6 +23,7 @@ type
     ePass: TEdit;
     bRefresh: TButton;
     lblStatus: TLabel;
+    pbProgress: TProgressBar;
     cbDeleteAfterArchive: TCheckBox;
     bArchive: TBitBtn;
     bCancel: TBitBtn;
@@ -38,7 +39,8 @@ type
     procedure bArchiveClick(Sender: TObject);
     procedure bCancelClick(Sender: TObject);
   private
-    function RunCommandCapture(const CmdLine: string; out OutputStr: string; out ExitCode: DWORD; CaptureStdErr: Boolean = True): Boolean;
+    procedure SetBusyState(Busy: Boolean);
+    procedure ZipProgress(Sender: TObject; const Pct: Double);
     procedure LoadFolders;
     procedure LoadDatabases;
     {$IFDEF FPC}
@@ -85,66 +87,28 @@ begin
   end;
 end;
 
-function TfArchive.RunCommandCapture(const CmdLine: string; out OutputStr: string; out ExitCode: DWORD; CaptureStdErr: Boolean = True): Boolean;
-var
-  SA: TSecurityAttributes;
-  ReadPipe, WritePipe: THandle;
-  SI: TStartupInfo;
-  PI: TProcessInformation;
-  Buffer: array[0..4095] of AnsiChar;
-  BytesRead: DWORD;
-  Cmd: string;
-  Chunk: AnsiString;
+procedure TfArchive.SetBusyState(Busy: Boolean);
 begin
-  Result := False;
-  OutputStr := '';
-  ExitCode := 1;
+  bArchive.Enabled := not Busy;
+  bCancel.Enabled := not Busy;
+  bRefresh.Enabled := not Busy;
+  bFoldersAll.Enabled := not Busy;
+  bFoldersNone.Enabled := not Busy;
+  bDBsAll.Enabled := not Busy;
+  bDBsNone.Enabled := not Busy;
+  cbDeleteAfterArchive.Enabled := not Busy;
+  pbProgress.Visible := Busy;
+  if Busy then
+    Screen.Cursor := crHourGlass
+  else
+    Screen.Cursor := crDefault;
+  Application.ProcessMessages;
+end;
 
-  SA.nLength := SizeOf(TSecurityAttributes);
-  SA.bInheritHandle := True;
-  SA.lpSecurityDescriptor := nil;
-
-  if not CreatePipe(ReadPipe, WritePipe, @SA, 0) then
-    Exit;
-  try
-    SetHandleInformation(ReadPipe, HANDLE_FLAG_INHERIT, 0);
-
-    FillChar(SI, SizeOf(SI), 0);
-    SI.cb := SizeOf(SI);
-    SI.dwFlags := STARTF_USESHOWWINDOW or STARTF_USESTDHANDLES;
-    SI.wShowWindow := SW_HIDE;
-    SI.hStdOutput := WritePipe;
-    if CaptureStdErr then
-      SI.hStdError := WritePipe
-    else
-      SI.hStdError := GetStdHandle(STD_ERROR_HANDLE);
-
-    FillChar(PI, SizeOf(PI), 0);
-    Cmd := CmdLine;
-    UniqueString(Cmd);
-
-    if CreateProcess(nil, PChar(Cmd), nil, nil, True, CREATE_NO_WINDOW, nil, PChar(BaseDir), SI, PI) then
-    begin
-      CloseHandle(WritePipe);
-      WritePipe := 0;
-
-      while ReadFile(ReadPipe, Buffer, SizeOf(Buffer) - 1, BytesRead, nil) and (BytesRead > 0) do
-      begin
-        SetString(Chunk, Buffer, BytesRead);
-        OutputStr := OutputStr + string(Chunk);
-      end;
-
-      WaitForSingleObject(PI.hProcess, INFINITE);
-      GetExitCodeProcess(PI.hProcess, ExitCode);
-      CloseHandle(PI.hProcess);
-      CloseHandle(PI.hThread);
-      Result := True;
-    end;
-  finally
-    if WritePipe <> 0 then
-      CloseHandle(WritePipe);
-    CloseHandle(ReadPipe);
-  end;
+procedure TfArchive.ZipProgress(Sender: TObject; const Pct: Double);
+begin
+  pbProgress.Position := 30 + Round(Pct * 0.70);
+  Application.ProcessMessages;
 end;
 
 procedure TfArchive.LoadFolders;
@@ -199,7 +163,7 @@ begin
     Cmd := Cmd + ' --password="' + ePass.Text + '"';
   Cmd := Cmd + ' -N -B -e "SHOW DATABASES;"';
 
-  if RunCommandCapture(Cmd, OutStr, ExitCode, False) and (ExitCode = 0) then
+  if RunCommandCapture(Cmd, OutStr, ExitCode, '', False) and (ExitCode = 0) then
   begin
     SL := TStringList.Create;
     try
@@ -361,12 +325,21 @@ begin
     {$IFDEF FPC}
     TempFiles := TStringList.Create;
     Zip := TZipper.Create;
+    SetBusyState(True);
     try
+      pbProgress.Min := 0;
+      pbProgress.Max := 100;
+      pbProgress.Position := 5;
       Zip.FileName := SaveDialog.FileName;
+      Zip.OnProgress := ZipProgress;
 
       // 1. Add selected htdocs folders
       for i := 0 to SelFolders.Count - 1 do
+      begin
         AddFolderToZip(Zip, BaseDir + 'htdocs\' + SelFolders[i], 'htdocs/' + SelFolders[i]);
+        pbProgress.Position := 5 + Round(((i + 1) / (SelFolders.Count + SelDBs.Count + 1)) * 25);
+        Application.ProcessMessages;
+      end;
 
       // 2. Dump selected databases to temp .sql files and add to ZIP
       if DBSel > 0 then
@@ -388,10 +361,12 @@ begin
             Cmd := Cmd + ' --password="' + ePass.Text + '"';
           Cmd := Cmd + ' --databases "' + DBName + '" --result-file="' + TempSql + '"';
 
-          if RunCommandCapture(Cmd, OutStr, ExitCode, True) and (ExitCode = 0) and FileExists(TempSql) then
+          if RunCommandCapture(Cmd, OutStr, ExitCode, '', True) and (ExitCode = 0) and FileExists(TempSql) then
           begin
             TempFiles.Add(TempSql);
             Zip.Entries.AddFileEntry(TempSql, 'databases/' + DBName + '.sql');
+            pbProgress.Position := 5 + Round(((SelFolders.Count + i + 1) / (SelFolders.Count + SelDBs.Count + 1)) * 25);
+            Application.ProcessMessages;
           end
           else
           begin
@@ -402,8 +377,10 @@ begin
         end;
       end;
 
+      pbProgress.Position := 30;
       fMain.AddLog('archive', Format(_('Creating ZIP archive "%s"...'), [SaveDialog.FileName]), ltInfo);
       Zip.ZipAllFiles;
+      pbProgress.Position := 100;
       fMain.AddLog('archive', Format(_('Archive created successfully: "%s"'), [SaveDialog.FileName]));
 
       if cbDeleteAfterArchive.Checked then
@@ -437,7 +414,7 @@ begin
               if ePass.Text <> '' then
                 Cmd := Cmd + ' --password="' + ePass.Text + '"';
               Cmd := Cmd + ' -e "DROP DATABASE IF EXISTS `' + DBName + '`;"';
-              if RunCommandCapture(Cmd, OutStr, ExitCode, True) and (ExitCode = 0) then
+              if RunCommandCapture(Cmd, OutStr, ExitCode, '', True) and (ExitCode = 0) then
                 fMain.AddLog('archive', Format(_('Dropped database "%s"'), [DBName]))
               else
               begin
@@ -458,6 +435,7 @@ begin
 
       Close;
     finally
+      SetBusyState(False);
       Zip.Free;
       for i := 0 to TempFiles.Count - 1 do
         if FileExists(TempFiles[i]) then

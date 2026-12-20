@@ -222,12 +222,12 @@ object fConfig: TfConfig
   end
   object grpAutostart: TGroupBox
     Left = 9
-    Height = 94
+    Height = 126
     Top = 122
     Width = 427
     Anchors = [akTop, akLeft, akRight]
     Caption = ' Autostart of modules '
-    ClientHeight = 72
+    ClientHeight = 104
     ClientWidth = 423
     ParentBackground = False
     TabOrder = 8
@@ -277,9 +277,9 @@ object fConfig: TfConfig
     Left = 20
     Height = 21
     Top = 309
-    Width = 205
+    Width = 84
     Caption = 'Dark Mode'
-    TabOrder = 16
+    TabOrder = 15
   end
   object bLanguage: TBitBtn
     Left = 20

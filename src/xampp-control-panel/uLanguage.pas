@@ -13,9 +13,11 @@ type
     ImgEn: TImage;
     ImgDe: TImage;
     ImgFr: TImage;
+    ImgAr: TImage;
     rbEn: TRadioButton;
     rbDe: TRadioButton;
     rbFr: TRadioButton;
+    rbAr: TRadioButton;
     bOkay: TBitBtn;
     bAbort: TBitBtn;
     procedure bOkClick(Sender: TObject);
@@ -51,6 +53,8 @@ begin
     Config.Language := 'de'
   else if rbFr.Checked then
     Config.Language := 'fr'
+  else if rbAr.Checked then
+    Config.Language := 'ar'
   else
     Config.Language := 'en';
   ModalResult := mrOk;
@@ -60,28 +64,9 @@ begin
 end;
 
 procedure TfLanguage.FormCreate(Sender: TObject);
-var
-  Bmp: TBitmap;
 begin
   TranslateComponent(self);
   ApplyModernTheme(Self);
-
-  Bmp := TBitmap.Create;
-  try
-    Bmp.SetSize(80, 42);
-    Bmp.Canvas.Brush.Color := $00A45500; // #0055A4 (BGR)
-    Bmp.Canvas.FillRect(Rect(0, 0, 27, 42));
-    Bmp.Canvas.Brush.Color := clWhite;
-    Bmp.Canvas.FillRect(Rect(27, 0, 53, 42));
-    Bmp.Canvas.Brush.Color := $003541EF; // #EF4135 (BGR)
-    Bmp.Canvas.FillRect(Rect(53, 0, 80, 42));
-    Bmp.Canvas.Brush.Style := bsClear;
-    Bmp.Canvas.Pen.Color := $00E1D5CB;
-    Bmp.Canvas.Rectangle(0, 0, 80, 42);
-    ImgFr.Picture.Assign(Bmp);
-  finally
-    Bmp.Free;
-  end;
 end;
 
 procedure TfLanguage.FormKeyPress(Sender: TObject; var Key: Char);
@@ -103,6 +88,8 @@ begin
     rbDe.Checked := true
   else if Config.Language = 'fr' then
     rbFr.Checked := true
+  else if Config.Language = 'ar' then
+    rbAr.Checked := true
   else
     rbEn.Checked := true;
 end;
@@ -115,6 +102,8 @@ begin
     rbDe.Checked := true;
   if (Sender = rbFr) or (Sender = ImgFr) then
     rbFr.Checked := true;
+  if (Sender = rbAr) or (Sender = ImgAr) then
+    rbAr.Checked := true;
 end;
 
 end.

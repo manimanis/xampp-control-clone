@@ -41,7 +41,7 @@ type
     procedure SetSelStart(const Value: Integer);
     procedure SetSelText(const Value: string);
     function GetLines: TStrings;
-    procedure FontChanged(Sender: TObject);
+    procedure OnFontChanged(Sender: TObject);
   protected
     procedure CreateWnd; override;
     procedure DestroyWnd; override;
@@ -290,7 +290,7 @@ begin
   FHideSelection := True;
   FWordWrap := True;
   TabStop := True;
-  Font.OnChange := FontChanged;
+  Font.OnChange := OnFontChanged;
   FRichLib := LoadLibrary('msftedit.dll');
   if FRichLib <> 0 then
     FRichClass := 'RICHEDIT50W'
@@ -371,7 +371,7 @@ begin
     SendMessageW(FRichHandle, EM_SETBKGNDCOLOR, 0, ColorToRGB(Color));
 end;
 
-procedure TRichEdit.FontChanged(Sender: TObject);
+procedure TRichEdit.OnFontChanged(Sender: TObject);
 begin
   ApplyFont;
 end;
